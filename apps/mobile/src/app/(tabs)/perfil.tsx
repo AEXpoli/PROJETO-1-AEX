@@ -6,6 +6,7 @@ import { useProgress } from '../../progression/ProgressProvider';
 import { Achievements, PerformanceSummary, LocalProgressNote } from '../../components/LearningRewards';
 import { colors, textStyles } from '../../theme';
 import { AttemptHistory } from '../../components/AttemptHistory';
+import { TrainingStatus } from '../../components/TrainingStatus';
 
 export default function ProfileScreen() {
   const auth = useAuth();
@@ -17,12 +18,13 @@ export default function ProfileScreen() {
         <View style={styles.avatar}><Icon name="profile" size={56} /></View>
         <Text accessibilityRole="header" style={textStyles.heading}>{auth.state.status === 'ready' ? auth.state.me.profile.display_name : 'Participante'}</Text>
         <Text style={textStyles.detail}>Aprendiz de novos caminhos</Text>
-        <Badge label="Atividades de demonstração" icon="profile" />
+        <Badge label="Atividades educativas" icon="profile" />
         <ProgressBar label="Atividades concluídas" {...progress} />
       </Card>
       <PerformanceSummary summary={progress} />
       <Achievements />
       <AttemptHistory />
+      <TrainingStatus />
       <LocalProgressNote />
       <Button label="Sair da minha conta" secondary onPress={() => { void auth.logout(); }} />
     </Screen>

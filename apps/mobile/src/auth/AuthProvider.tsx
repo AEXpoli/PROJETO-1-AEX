@@ -1,4 +1,4 @@
-import { createContext, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type PropsWithChildren } from 'react';
 import { AppState } from 'react-native';
 import * as Linking from 'expo-linking';
 import { authConfig, recoveryKey, redirectTo, sessionStorage } from './client';
@@ -14,6 +14,23 @@ function useAuthValue() {
   const signingOut = useRef(false);
   const sessionGeneration = useRef(0);
   const coordinator = useMemo(() => createAccessCoordinator(setState, value => checkAccess(authConfig?.api ?? '', value)), []);
+
+  const getAccessToken = useCallback(async (userId: string) => {
+    if (!authConfig || signingOut.current || recovering.current || session.current?.user.id !== userId) return null;
+    const generation = sessionGeneration.current;
+    const { data, error } = await authConfig.client.auth.getSession();
+    if (generation !== sessionGeneration.current || signingOut.current || session.current?.user.id !== userId) return null;
+    if (error) throw new Error('Não foi possível recuperar a sessão.');
+    return data.session?.user.id === userId ? data.session.access_token : null;
+  }, []);
+
+  const denyAccess = useCallback((userId: string, status: 401 | 403) => {
+    if (session.current?.user.id !== userId) return;
+    sessionGeneration.current++;
+    coordinator.cancel(status === 401
+      ? { status: 'signedOut', message: 'Sua sessão expirou. Entre novamente.' }
+      : { status: 'blocked', message: 'Seu acesso não está disponível. Verifique seu vínculo com a instituição.' });
+  }, [coordinator]);
 
   async function accept(value: AuthSession | null) {
     if (signingOut.current) return;
@@ -170,7 +187,7 @@ function useAuthValue() {
     await logout();
     return null;
   }
-  return { state, linkError, refresh, login, signup, logout, emailAction, verifyCode, updatePassword };
+  return { state, linkError, refresh, login, signup, logout, emailAction, verifyCode, updatePassword, getAccessToken, denyAccess };
 }
 
 const AuthContext = createContext<ReturnType<typeof useAuthValue> | null>(null);

@@ -9,12 +9,14 @@ import { ExerciseScenario } from './ExerciseScenario';
 import { ExerciseProgress } from './ExerciseProgress';
 import { ExerciseTransition, FeedbackSymbol, useExerciseReducedMotion } from './motion';
 import { useProgress } from '../../progression/ProgressProvider';
+import { trainingMessage, type PendingAttempt } from '../../services/apiTrainingService';
 
 type PlayerState = { phase: 'answering'; selectedId: string | null }
   | { phase: 'feedback' | 'completed'; selectedId: string; result: ExerciseResult };
 
-export function ExercisePlayer({ exercise, position, total, onExit, onNext, onModuleSummary }: {
+export function ExercisePlayer({ exercise, pending, position, total, onExit, onNext, onModuleSummary }: {
   exercise: Exercise;
+  pending: PendingAttempt | null;
   position: number;
   total: number;
   onExit: () => void;
@@ -24,23 +26,24 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
   const reducedMotion = useExerciseReducedMotion();
   const progress = useProgress();
   const moduleCompleted = progress.modules.find((module) => module.id === exercise.moduleId)?.status === 'completed';
-  const [state, setState] = useState<PlayerState>({ phase: 'answering', selectedId: null });
+  const [state, setState] = useState<PlayerState>({ phase: 'answering', selectedId: pending?.selectedOptionId ?? null });
+  const [locked, setLocked] = useState(pending !== null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const busy = useRef(false);
-  const requestId = useRef<string | null>(null);
 
   async function confirm() {
     if (busy.current || state.phase !== 'answering' || !state.selectedId) return;
     busy.current = true;
     setSaving(true);
     setError(null);
-    requestId.current ??= `demo-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+    setLocked(true);
     try {
-      const result = await progress.submit({ id: requestId.current, exerciseId: exercise.id, selectedOptionId: state.selectedId });
+      const result = await progress.submit(exercise.id, state.selectedId);
       setState({ phase: 'feedback', selectedId: state.selectedId, result });
-    } catch {
-      setError('Não foi possível salvar sua resposta. Sua escolha foi mantida. Toque em Confirmar resposta para tentar novamente.');
+    } catch (failure) {
+      try { setLocked((await progress.service.getPendingAttempt(exercise.id)) !== null); } catch { /* Keep the choice locked until storage is readable. */ }
+      setError(`${trainingMessage(failure)} Sua escolha foi mantida. Toque em Confirmar resposta para tentar novamente.`);
     } finally {
       busy.current = false;
       setSaving(false);
@@ -56,7 +59,7 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
       await progress.complete(state.result.attempt.id);
       setState({ ...state, phase: 'completed' });
     } catch {
-      setError('Não foi possível salvar a conclusão. Sua resposta já está no histórico. Toque em Continuar para tentar novamente.');
+      setError('Sua resposta já foi registrada. Não foi possível atualizar o progresso. Toque em Continuar para tentar novamente.');
     } finally {
       busy.current = false;
       setSaving(false);
@@ -87,13 +90,13 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
           <View style={uiStyles.section}>
             <Text accessibilityRole="header" style={textStyles.heading}>{exercise.question}</Text>
             <Text style={textStyles.detail}>Escolha uma alternativa e depois confirme sua resposta.</Text>
+            {locked ? <Text accessibilityLiveRegion="polite" style={textStyles.detail}>Vamos confirmar sua escolha anterior com segurança. Reenviar não duplica sua resposta.</Text> : null}
             <AnswerOptions options={exercise.options} selectedId={state.selectedId}
               onSelect={(optionId) => {
-                if (busy.current) return;
-                if (state.selectedId !== optionId) requestId.current = null;
+                if (busy.current || locked) return;
                 setError(null);
                 setState({ phase: 'answering', selectedId: optionId });
-              }} reducedMotion={reducedMotion} disabled={saving} />
+              }} reducedMotion={reducedMotion} disabled={saving || locked} />
           </View>
           <Button label={saving ? 'Salvando resposta…' : 'Confirmar resposta'} icon="check" disabled={state.selectedId === null || saving}
             hint={state.selectedId === null ? 'Selecione uma alternativa para confirmar' : 'Mostra o resultado e a explicação'}
@@ -104,9 +107,9 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
           <AnswerFeedback result={state.result} reducedMotion={reducedMotion} />
           <Card>
             <Text accessibilityRole="header" style={textStyles.heading}>Para lembrar</Text>
-            <Text style={textStyles.body}>{exercise.takeaway}</Text>
+            <Text style={textStyles.body}>{state.result.explanation}</Text>
           </Card>
-          <Button label={saving ? 'Salvando conclusão…' : 'Continuar'} disabled={saving} onPress={() => { void finish(); }} />
+          <Button label={saving ? 'Atualizando progresso…' : 'Continuar'} disabled={saving} onPress={() => { void finish(); }} />
         </>
       ) : (
         <>
@@ -114,7 +117,7 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
             <FeedbackSymbol name="star" reducedMotion={reducedMotion} celebrate />
             <Badge label="Exercício concluído" icon="check" />
             <Text accessibilityRole="header" style={textStyles.heading}>Mais um cuidado para o dia a dia</Text>
-            <Text style={textStyles.body}>{exercise.takeaway}</Text>
+            <Text style={textStyles.body}>{state.result.explanation}</Text>
             <Text style={textStyles.detail}>Você terminou esta prática e conferiu a explicação. Pode repetir quantas vezes quiser.</Text>
             <Text style={textStyles.body}>Seu total: {progress.summary.points} pontos de aprendizagem.</Text>
             <Text style={textStyles.detail}>A recompensa vale pela conclusão. Repetir esta atividade não soma novos pontos.</Text>
@@ -122,14 +125,14 @@ export function ExercisePlayer({ exercise, position, total, onExit, onNext, onMo
           {moduleCompleted ? <Button label="Ver conclusão do módulo" onPress={onModuleSummary} />
             : onNext ? <Button label="Próximo exercício" onPress={onNext} /> : <Button label="Concluir prática" onPress={onExit} />}
           <Button label="Praticar novamente" secondary onPress={() => {
-            requestId.current = null;
+            setLocked(false);
             setError(null);
             setState({ phase: 'answering', selectedId: null });
           }} />
         </>
       )}
       {error ? <Text accessibilityRole="alert" accessibilityLiveRegion="polite" style={textStyles.body}>{error}</Text> : null}
-      <Text style={uiStyles.note}>Avaliação local demonstrativa. As respostas e o progresso ficam salvos neste aparelho. Os pontos não medem sua segurança digital real.</Text>
+      <Text style={uiStyles.note}>Respostas avaliadas e salvas na sua conta. É preciso estar conectado. Os pontos não medem sua segurança digital real.</Text>
       </ExerciseTransition>
     </Screen>
   );
