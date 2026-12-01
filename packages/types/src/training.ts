@@ -101,3 +101,44 @@ export interface TrainingService {
   submitAttempt(attempt: Omit<ExerciseAttempt, 'submittedAt'>): Promise<ExerciseResult>;
   completeAttempt(attemptId: string): Promise<TrainingProgress>;
 }
+
+/** Indicadores de respostas, incluindo repetições; `accuracy` é `null` sem respostas. */
+export interface ResultMetrics {
+  responses: number;
+  correct: number;
+  incorrect: number;
+  accuracy: number | null;
+}
+
+/** Exercício no relatório administrativo, sem gabarito nem explicações. */
+export interface AdminReportExercise {
+  id: string;
+  moduleId: string;
+  title: string;
+  category: Exercise['category'] | null;
+  scenario: string;
+  question: string;
+  options: readonly ExerciseOption[];
+}
+
+export type AdminParticipantRow = ResultMetrics & {
+  id: string;
+  name: string;
+  group: string;
+  summary: ParticipantSummary;
+  status: 'completed' | 'started' | 'pending';
+};
+
+export interface AdminExerciseRow {
+  exercise: AdminReportExercise;
+  metrics: ResultMetrics;
+  participants: number;
+}
+
+/** `server`: calculado pela API a partir das tentativas gravadas; `demonstrative`: fixtures. */
+export interface AdminReport {
+  source: 'demonstrative' | 'server';
+  participants: AdminParticipantRow[];
+  exercises: AdminExerciseRow[];
+  metrics: ResultMetrics & { participants: number; active: number; completed: number; simulations: number };
+}

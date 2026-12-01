@@ -15,7 +15,7 @@ export default async function PanelLayout({ children }: { children: ReactNode })
       <div className="sidebar-note"><strong>Educação digital</strong><p>Projeto acadêmico<br />Grupo G9 · Poli USP</p></div>
     </aside>
     <div className="workspace">
-      <div className="topbar"><span>Painel de acompanhamento educativo</span><span className="demo-badge">Dados demonstrativos</span></div>
+      <div className="topbar"><span>Painel de acompanhamento educativo</span><span className="demo-badge">Dados da organização</span></div>
       <div className="account-bar">
         <span><strong>{context.me.profile.display_name}</strong> · {context.organization.name}</span>
         {context.organizations.length > 1 && <form action={selectOrganization} className="organization-form">
@@ -25,9 +25,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         </form>}
         <form action={logout}><button className="secondary-button">Sair da conta</button></form>
       </div>
-      <div className="demo-notice"><strong>Ambiente de demonstração.</strong> Participantes e respostas são fictícios. Este painel não recebe os dados salvos no aplicativo mobile.</div>
+      <div className="demo-notice"><strong>Resultados registrados pelos participantes de {context.organization.name}.</strong> Indicadores educativos; não certificam a capacidade de reconhecer golpes.</div>
       <main id="conteudo" tabIndex={-1}>{children}</main>
-      <footer>AEX · Resultados educativos ilustrativos. Nenhum dado foi coletado de participantes reais.</footer>
+      <footer>AEX · Resultados educativos. Exibidos somente a administradores da organização.</footer>
     </div>
   </div>;
 }

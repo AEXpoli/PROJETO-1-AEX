@@ -14,6 +14,7 @@ export {
   learningModulesResponseSchema,
   participantExercisesResponseSchema,
 } from './content';
+export { adminReportSchema } from './reports';
 
 export const portSchema = z
   .union([z.number(), z.string().regex(/^\d+$/)])

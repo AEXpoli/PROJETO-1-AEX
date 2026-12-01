@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import { adminFixtures } from '../src/data/adminFixtures.ts';
-import { buildReport, createMockAdminService, filterParticipants, resultMetrics } from '../src/services/adminService.ts';
+import { buildReport, createApiAdminService, createMockAdminService, filterParticipants, resultMetrics } from '../src/services/adminService.ts';
 
 test('indicadores gerais refletem as fixtures e incluem repetições', async () => {
   const report = await createMockAdminService(adminFixtures).getReport();
@@ -87,4 +87,21 @@ test('o cálculo não altera fixtures nem depende da ordem de entrega dos result
   const reversed = buildReport({ ...adminFixtures, results: [...adminFixtures.results].reverse() });
   assert.deepEqual(first, reversed);
   assert.equal(JSON.stringify(adminFixtures), before);
+});
+
+test('fixtures usam o mesmo formato de exercício do relatório da API', () => {
+  const [row] = buildReport(adminFixtures).exercises;
+  assert.deepEqual(Object.keys(row.exercise).sort(), ['category', 'id', 'moduleId', 'options', 'question', 'scenario', 'title']);
+  assert.equal(typeof row.exercise.scenario, 'string');
+  assert.match(row.exercise.scenario, /entrega-nuvem\.invalid/);
+});
+
+test('adaptador REST aceita somente relatórios calculados pelo servidor', async () => {
+  const report = { ...buildReport(adminFixtures), source: 'server' };
+  const ok = createApiAdminService(() => Promise.resolve(Response.json(report)));
+  assert.deepEqual(await ok.getReport(), report);
+  const demo = createApiAdminService(() => Promise.resolve(Response.json({ ...report, source: 'demonstrative' })));
+  await assert.rejects(demo.getReport(), /inválido/);
+  const failed = createApiAdminService(() => Promise.resolve(new Response('{}', { status: 503 })));
+  await assert.rejects(failed.getReport(), /indisponível/);
 });

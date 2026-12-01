@@ -8,7 +8,7 @@ export function PageHeading({ title, description, section }: { title: string; de
   return <header className="page-heading"><p className="eyebrow">AEX / {section}</p><h1>{title}</h1><p>{description}</p></header>;
 }
 
-export function EmptyState({ title = 'Nenhum resultado disponível', description = 'Não há respostas demonstrativas para apresentar neste recorte.' }: { title?: string; description?: string }) {
+export function EmptyState({ title = 'Nenhum resultado disponível', description = 'Ainda não há respostas para apresentar neste recorte.' }: { title?: string; description?: string }) {
   return <div className="empty-state"><span aria-hidden="true">—</span><h2>{title}</h2><p>{description}</p></div>;
 }
 
@@ -51,7 +51,7 @@ export function ParticipationChart({ report }: { report: AdminReport }) {
 export function ParticipantsTable({ rows }: { rows: readonly ParticipantRow[] }) {
   if (!rows.length) return <EmptyState title="Nenhum participante encontrado" description="Ajuste a busca ou o filtro de situação para consultar os exemplos disponíveis." />;
   return <div className="table-scroll" role="region" aria-label="Tabela de participantes" tabIndex={0}><table>
-    <caption>Participantes fictícios e resultados demonstrativos</caption>
+    <caption>Participantes e resultados</caption>
     <thead><tr>{['Participante', 'Turma', 'Situação', 'Concluídos', 'Respostas', 'Corretas', 'Incorretas', 'Acertos'].map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
     <tbody>{rows.map((row) => <tr key={row.id}><th scope="row"><span className="person-name">{row.name}</span><small>{row.id}</small></th><td>{row.group}</td><td><span className={`status ${row.status}`}>{statusLabels[row.status]}</span></td><td>{row.summary.completed} de {row.summary.total}</td><td>{row.responses}</td><td>{row.correct}</td><td>{row.incorrect}</td><td>{percentage(row.accuracy)}</td></tr>)}</tbody>
   </table></div>;
@@ -60,7 +60,7 @@ export function ParticipantsTable({ rows }: { rows: readonly ParticipantRow[] })
 export function ExerciseTable({ rows }: { rows: readonly ExerciseRow[] }) {
   if (!rows.length) return <EmptyState title="Nenhuma simulação disponível" />;
   return <div className="table-scroll" role="region" aria-label="Resultados por exercício" tabIndex={0}><table>
-    <caption>Desempenho demonstrativo por exercício</caption><thead><tr>{['Exercício', 'Participantes', 'Respostas', 'Corretas', 'Incorretas', 'Acertos'].map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+    <caption>Desempenho por exercício</caption><thead><tr>{['Exercício', 'Participantes', 'Respostas', 'Corretas', 'Incorretas', 'Acertos'].map((label) => <th scope="col" key={label}>{label}</th>)}</tr></thead>
     <tbody>{rows.map(({ exercise, metrics, participants }) => <tr key={exercise.id}><th scope="row">{exercise.title}</th><td>{participants}</td><td>{metrics.responses}</td><td>{metrics.correct}</td><td>{metrics.incorrect}</td><td>{percentage(metrics.accuracy)}</td></tr>)}</tbody>
   </table></div>;
 }

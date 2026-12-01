@@ -1,19 +1,17 @@
-import type { Exercise, ExerciseResult, ParticipantSummary } from '@aex/types/training';
+import type {
+  AdminExerciseRow, AdminParticipantRow, AdminReport, AdminReportExercise, Exercise, ExerciseResult,
+  ParticipantSummary, ResultMetrics,
+} from '@aex/types/training';
 
+// Contratos do relatório compartilhados com a API (GET /organizations/:id/admin/report).
+export type { AdminReport, ResultMetrics };
 export type Participant = { id: string; name: string; group: string };
+export type ParticipantRow = AdminParticipantRow;
+export type ExerciseRow = AdminExerciseRow;
 export type AdminDataset = {
   participants: readonly Participant[];
   exercises: readonly Exercise[];
   results: readonly { participantId: string; result: ExerciseResult }[];
-};
-export type ResultMetrics = { responses: number; correct: number; incorrect: number; accuracy: number | null };
-export type ParticipantRow = Participant & ResultMetrics & { summary: ParticipantSummary; status: 'completed' | 'started' | 'pending' };
-export type ExerciseRow = { exercise: Exercise; metrics: ResultMetrics; participants: number };
-export type AdminReport = {
-  source: 'demonstrative';
-  participants: ParticipantRow[];
-  exercises: ExerciseRow[];
-  metrics: ResultMetrics & { participants: number; active: number; completed: number; simulations: number };
 };
 export interface AdminService { getReport(): Promise<AdminReport> }
 
@@ -21,6 +19,16 @@ export function resultMetrics(results: readonly ExerciseResult[]): ResultMetrics
   const correct = results.filter((result) => result.correct).length;
   return { responses: results.length, correct, incorrect: results.length - correct,
     accuracy: results.length > 0 ? Math.round(correct / results.length * 1000) / 10 : null };
+}
+
+/** Converte um exercício das fixtures para o formato do relatório (cenário em texto, como no banco). */
+export function toReportExercise(exercise: Exercise): AdminReportExercise {
+  const { sender, message, address } = exercise.scenario;
+  return {
+    id: exercise.id, moduleId: exercise.moduleId, title: exercise.title, category: exercise.category,
+    scenario: [`${sender}: ${message}`, address].filter(Boolean).join(' '),
+    question: exercise.question, options: exercise.options,
+  };
 }
 
 export function buildReport(data: AdminDataset): AdminReport {
@@ -56,7 +64,7 @@ export function buildReport(data: AdminDataset): AdminReport {
     source: 'demonstrative', participants,
     exercises: data.exercises.map((exercise) => {
       const entries = data.results.filter((entry) => entry.result.attempt.exerciseId === exercise.id);
-      return { exercise, metrics: resultMetrics(entries.map((entry) => entry.result)), participants: new Set(entries.map((entry) => entry.participantId)).size };
+      return { exercise: toReportExercise(exercise), metrics: resultMetrics(entries.map((entry) => entry.result)), participants: new Set(entries.map((entry) => entry.participantId)).size };
     }),
     metrics: { ...resultMetrics(data.results.map((entry) => entry.result)), participants: participants.length,
       active: participants.filter((participant) => participant.responses > 0).length,
@@ -65,7 +73,7 @@ export function buildReport(data: AdminDataset): AdminReport {
 }
 
 export function filterParticipants(rows: readonly ParticipantRow[], query: string, status: string): ParticipantRow[] {
-  const normalized = (value: string) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const normalized = (value: string) => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const search = normalized(query.trim());
   return rows.filter((row) => normalized(`${row.name} ${row.id} ${row.group}`).includes(search)
     && (status === 'all' || row.status === status));
@@ -73,4 +81,20 @@ export function filterParticipants(rows: readonly ParticipantRow[], query: strin
 
 export function createMockAdminService(data: AdminDataset): AdminService {
   return { getReport: () => Promise.resolve(buildReport(data)) };
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null;
+
+/** Lê o relatório da API. A API já valida o contrato com Zod; aqui conferimos a estrutura essencial. */
+export async function parseApiReport(response: Response): Promise<AdminReport> {
+  if (!response.ok) throw new Error('Relatório indisponível.');
+  const body: unknown = await response.json();
+  if (!isObject(body) || body.source !== 'server' || !Array.isArray(body.participants)
+    || !Array.isArray(body.exercises) || !isObject(body.metrics)) throw new Error('Relatório inválido.');
+  return body as unknown as AdminReport;
+}
+
+/** Adaptador REST; `request` recebe a resposta autenticada de GET /organizations/:id/admin/report. */
+export function createApiAdminService(request: () => Promise<Response>): AdminService {
+  return { getReport: async () => parseApiReport(await request()) };
 }

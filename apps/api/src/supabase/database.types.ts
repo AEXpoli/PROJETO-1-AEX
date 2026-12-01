@@ -480,6 +480,10 @@ export type Database = {
         Args: { p_participant_id: string; p_resource: string };
         Returns: Json;
       };
+      aex_admin_report: {
+        Args: { p_organization_id: string };
+        Returns: Json;
+      };
     };
     Enums: {
       [_ in never]: never;

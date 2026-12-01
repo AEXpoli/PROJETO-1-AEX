@@ -1,8 +1,10 @@
 # AEX Admin — demonstração
 
 A autenticação administrativa da Etapa 5.7, a ativação por convite e a configuração
-para testar pelo navegador estão em [AUTH.md](AUTH.md). Os indicadores continuam
-demonstrativos, protegidos por autorização real. O texto abaixo registra a Fase 4.
+para testar pelo navegador estão em [AUTH.md](AUTH.md). Desde a Etapa 5.9, as páginas
+exibem dados reais da organização selecionada via `GET /organizations/:id/admin/report`
+(ver [REPORTS.md](../api/REPORTS.md)); `src/services/service.ts` usa o adaptador REST
+e as fixtures permanecem apenas nos testes. O texto abaixo registra a Fase 4.
 
 Referência técnica da etapa 4.6. A apresentação oficial, o histórico das fases e
 o registro de horas estão centralizados no [README principal](../../README.md).
