@@ -1,6 +1,7 @@
 export interface HealthResponse {
   status: 'ok';
 }
+export type { ResultMetrics, AdminParticipant, ParticipantRow, AdminExercise, ExerciseRow, ModuleRow, AdminReport, AdminHistory, AdminHistoryEntry } from './admin';
 export type { LearningModule, ParticipantExercise } from './training';
 export type { SubmitExerciseAttempt, RecordedExerciseResult, ParticipantProgress } from './training';
 

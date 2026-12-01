@@ -1,4 +1,4 @@
-// Generated from project iskobkikhtwamsdhsscn; augmented for local 5.5 and 5.7 RPCs.
+// Generated from project iskobkikhtwamsdhsscn; augmented for local 5.5, 5.7 and 5.9 RPCs.
 /* eslint-disable @typescript-eslint/no-redundant-type-constituents -- Preserve generated Supabase helper types. */
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[];
 
@@ -454,6 +454,10 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      aex_admin_read: {
+        Args: { p_admin_id: string; p_organization_id: string; p_resource: string; p_participant_id?: string; p_exercise_id?: string; p_page?: number };
+        Returns: Json;
+      };
       aex_create_admin_invitation: {
         Args: { p_issuer: string; p_organization: string; p_email: string; p_name: string };
         Returns: Json;

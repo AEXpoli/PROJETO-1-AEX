@@ -1,4 +1,6 @@
 import { z } from 'zod';
+export { adminReportSchema, adminHistorySchema, adminHistoryQuerySchema, adminSnapshotSchema } from './admin';
+export type { AdminSnapshot } from './admin';
 export {
   submitExerciseAttemptSchema,
   recordedExerciseResultSchema,
