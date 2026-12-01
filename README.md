@@ -2,6 +2,8 @@
 
 ## 1. Apresentação do projeto
 
+**Atualização da Etapa 5.10 — 01/12/2026:** a implementação da Fase 5 está presente no repositório, com integração NestJS + Supabase, autenticação e resultados compartilhados. A validação automatizada da sprint está registrada na seção 16. **O aceite ponta a ponta em Expo Go, Supabase remoto e navegador permanece pendente**; não equivale aos testes locais. Os checkpoints e descrições demonstrativas das seções anteriores à seção 16 são preservados como histórico das Fases 3/4, não como estado atual da integração. Não foram estimadas horas trabalhadas.
+
 O AEX é um projeto acadêmico de prevenção de golpes e engenharia social, voltado principalmente a pessoas idosas. Propõe aprendizagem pela prática: reconhecer sinais de alerta, escolher como agir e receber explicações simples, sem culpabilizar quem já sofreu um golpe.
 
 **Equipe atual:** Bruno, Abner e Túlio. **Supervisor registrado na proposta:** Prof. Paulo Cugnasca.
@@ -407,3 +409,124 @@ Totais acumulados conhecidos, sem somar horas pendentes:
 | [Referência admin](apps/admin/README.md) | Fixtures, cálculos e serviço administrativo |
 
 A apresentação inicial é citada conforme as fontes históricas; não foi acrescentada cópia nem inventado link para ela. Nenhuma pesquisa externa foi realizada. READMEs técnicos são mantidos por utilidade específica; apenas este documento apresenta e acompanha o projeto de forma centralizada.
+
+## 16. Fase 5 — integração e validação da sprint
+
+### Entregas e estado atual
+
+| Subetapa | Entrega no repositório |
+| --- | --- |
+| 5.1 | Fundação anterior reaproveitada; não reexecutada nem certificada separadamente nesta validação |
+| 5.2 | Configuração Supabase, serviço NestJS, tipos e histórico de migrações SQL |
+| 5.3 | Validação de identidade, autorização por organização, GET /me e provisionamento por operador |
+| 5.4 | Catálogo publicado de módulos/exercícios; seed educativa sem participantes reais |
+| 5.5 | Tentativas, avaliação no servidor, histórico, progresso e conquistas transacionais |
+| 5.6 | Cadastro/login mobile, confirmação, recuperação, persistência de sessão e liberação institucional |
+| 5.7 | Login administrativo, convite/ativação, recuperação, sessão SSR e escolha autorizada de organização |
+| 5.8 | Mobile conectado aos conteúdos e resultados da API, com reenvio idempotente |
+| 5.9 | Dashboard, participantes, simulações e resultados conectados; histórico paginado e métricas institucionais |
+| 5.10 | Testes direcionados e consolidação documental; aceite real em aparelho/navegador ainda pendente |
+
+### Arquitetura e autenticação
+
+```mermaid
+flowchart LR
+  M[Mobile Expo] -->|Login e sessão| A[Supabase Auth]
+  W[Admin Next.js SSR] -->|Login e sessão| A
+  M -->|Bearer: catálogo e respostas| N[API NestJS]
+  W -->|Bearer: relatórios autorizados| N
+  N -->|Validar identidade| A
+  N -->|Consultas e funções restritas| D[Supabase PostgreSQL]
+```
+
+A API valida o token e consulta `organization_members` para autorizar operações. Papel recebido do frontend ou `user_metadata` não concede acesso. As credenciais privilegiadas ficam exclusivamente no backend. O PostgreSQL mantém RLS e restrições de acesso direto; Prisma não faz parte desta implementação.
+
+O participante cria a conta pelo Supabase Auth, confirma o e-mail quando exigido e aguarda provisionamento institucional de perfil/vínculo. O app consulta `GET /me` antes de liberar a jornada. A sessão usa armazenamento seguro no Expo; senhas não são persistidas. O administrador usa o fluxo de convite/ativação e sessão SSR existente: não há cadastro público que conceda o papel admin. O Next consulta a API e a organização selecionada é revalidada pelo NestJS.
+
+### Fluxo dos resultados
+
+1. O app carrega `/modules`, `/modules/:id`, `/modules/:id/exercises` e `/exercises/:id`, sem gabaritos.
+2. Ao confirmar, envia somente `id` e `selectedOptionId` a `POST /exercises/:id/attempts`, com o token autenticado. O UUID fica guardado para reenvios seguros.
+3. A API identifica o participante pelo token. A função PostgreSQL verifica disponibilidade, alternativa e vínculos, avalia a resposta e registra tentativa, progresso e recompensas atomicamente.
+4. O feedback vem do backend. `/me/attempts`, `/me/progress` e `/me/achievements` atualizam o estado; o Supabase é a fonte de verdade. Continuar não registra outra conclusão.
+5. O admin consulta `/organizations/:organizationId/admin/report` e `/organizations/:organizationId/admin/results`. Os indicadores distinguem tentativas repetidas de atividades únicas concluídas; sem respostas, o percentual é nulo.
+
+Práticas livres aparecem no painel somente para participantes com um único vínculo organizacional atual, correspondente à instituição consultada. Com múltiplos vínculos, ficam fora dos relatórios enquanto não houver contexto explícito. Campanhas permanecem restritas à organização de origem. Consultas não atribuem organização retroativamente nem alteram o histórico. O progresso pessoal pode, portanto, diferir do recorte institucional.
+
+O modo real do admin é padrão. `ADMIN_DATA_MODE=demo` habilita exclusivamente fixtures e identifica a demonstração na tela; falhas da API nunca acionam fallback para mocks. O mobile não importa progresso demonstrativo para a conta.
+
+### Execução local e variáveis
+
+Use os exemplos específicos de cada aplicação, sem copiar o `.env` privilegiado para frontends:
+
+| Aplicação / arquivo local | Variáveis |
+| --- | --- |
+| API — `apps/api/.env` | `PORT=3002`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_SITE_URL=http://localhost:3001` |
+| Admin — `apps/admin/.env.local` | `API_URL=http://localhost:3002`, `ADMIN_SITE_URL=http://localhost:3001`, `ADMIN_DATA_MODE=real`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+| Mobile — `apps/mobile/.env` | `EXPO_PUBLIC_API_URL=http://IP_LAN_DO_COMPUTADOR:3002`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+
+No frontend, use somente a chave pública `sb_publishable_`. Nunca versione segredos ou arquivos `.env`. O celular precisa alcançar o computador na mesma rede: localhost no celular não aponta para a API do computador. Use HTTPS em ambientes distribuídos. As URLs de confirmação/recuperação precisam corresponder ao ambiente, conforme os guias de Auth abaixo.
+
+Em checkout novo, instale as dependências conforme o fluxo do monorepo e compile os pacotes compartilhados. Em terminais separados:
+
+```sh
+npm run build:packages
+npm run dev --workspace=@aex/api
+npm run dev --workspace=@aex/admin
+npm run dev --workspace=@aex/mobile -- --lan
+```
+
+Abra `http://localhost:3001/login` e o QR code no Expo Go compatível com o SDK instalado. O banco precisa ter as migrações correspondentes às etapas 5.5, 5.7 e 5.9 e conteúdos publicados. A aplicação remota dessas migrações não foi confirmada nesta validação. Confira `npm run db:history` e `npm run db:dry-run`; não recrie tabelas nem altere o histórico para contornar divergências.
+
+Guias operacionais: [Supabase](supabase/README.md), [Auth da API e provisionamento](apps/api/AUTH.md), [conteúdos](apps/api/CONTENT.md), [tentativas](apps/api/ATTEMPTS.md), [Auth mobile](apps/mobile/AUTH.md), [integração mobile](apps/mobile/API.md), [Auth administrativo](apps/admin/AUTH.md) e [relatórios/migração 5.9](apps/admin/REPORTING.md).
+
+### Validação executada em 01/12/2026
+
+Foram utilizados scripts existentes, sem auditoria geral ou investigação de bloqueios antigos. Os testes de clientes usam transporte simulado; os testes SQL executam as migrações em PostgreSQL/PGlite local. Os testes de relatórios registram tentativas com a função transacional e verificam a leitura administrativa desses mesmos registros, cobrindo o trecho gravação → relatório no banco local.
+
+| Script | Resultado observado |
+| --- | --- |
+| API `test:attempts` | 31 testes HTTP/SDK e 16 testes SQL aprovados |
+| API `test:reporting` | 11 testes HTTP/SDK e 9 testes SQL aprovados |
+| API `test:admin-auth` | 30 testes HTTP/SDK e 11 testes SQL aprovados |
+| Mobile `test:auth` | 21 aprovados |
+| Mobile `test:training-api` | 18 aprovados |
+| Admin `test:auth` | 11 aprovados |
+| Admin `test:reporting` | 7 aprovados |
+
+Total desta execução: **165 testes aprovados**, sem falhas nas suítes executadas. Não foi rodado o teste HTTP opcional do Next sem servidor configurado, evitando registrar um teste pulado como aprovação.
+
+Verificações essenciais cobertas pelos testes:
+
+- Rejeição de tokens ausentes/inválidos e de participantes em rotas administrativas.
+- Bloqueio entre organizações, participante sem vínculo e atribuição de campanha de outro usuário/instituição.
+- Rejeição de campos de resultado enviados pelo cliente e de alternativa de outro exercício.
+- Avaliação no servidor, rollback transacional, idempotência e ausência de recompensas duplicadas.
+- Grants/RLS e funções restritas: anon/authenticated não podem acessar diretamente resultados ou executar funções privilegiadas do backend.
+- Isolamento institucional inclusive para participantes com múltiplos vínculos, sem alterar registros históricos.
+- Configuração dos clientes rejeita chaves privilegiadas. Busca pontual por referências a `SUPABASE_SECRET`, `SERVICE_ROLE`, `sb_secret_` e `service_role` em `apps/mobile/src` e `apps/admin/src` não encontrou ocorrências. Isso verifica o código-fonte consultado, não certifica bundles implantados nem valores de ambiente externos.
+
+Nenhum código de produção foi alterado nesta etapa documental. Typecheck/lint aprovados na Etapa 5.9 são evidência anterior, não nova execução nesta etapa. O bloqueio antigo do typecheck mobile permanece registrado em [validation.md](docs/validation.md) e não foi reinvestigado.
+
+### Resultado ponta a ponta e aceite pendente
+
+**Não executado integralmente no ambiente real.** Testes automatizados aprovados por camada não comprovam login e interação em Expo Go, persistência no projeto Supabase remoto e apresentação no navegador dentro de uma única sessão de teste. Ainda falta confirmar contas de teste provisionadas, migrações remotas e acesso aos clientes. Não foi criado participante real nem modificada a base remota para simular essa evidência.
+
+Roteiro de aceite, usando contas de teste autorizadas (não registrar senhas/tokens):
+
+1. Confirmar as migrações e o modo real; usar participante com vínculo único e administrador da mesma instituição.
+2. Entrar no mobile, abrir módulo e exercício e confirmar uma alternativa.
+3. Conferir feedback, histórico, progresso e conquista quando aplicável; anotar o UUID da tentativa para conciliação, sem dados sensíveis.
+4. Reabrir o app e verificar persistência; reenviar a mesma solicitação após uma falha de rede controlada e conferir ausência de duplicação.
+5. Entrar no painel, selecionar a instituição e conferir a mesma tentativa no histórico, o incremento de respostas e a conclusão única.
+6. Repetir com resposta incorreta; confirmar que a avaliação vem da API e a recompensa não duplica.
+7. Validar acesso negado com conta participante no admin e organização não autorizada. Conferir ausência de prática livre de conta multivínculo e isolamento de campanhas.
+8. Registrar resultado observado, ambiente e evidências sem segredos. Somente então marcar o aceite ponta a ponta como concluído.
+
+Outras pendências: acessibilidade e animações em aparelho real, verificação dos artefatos implantados e bloqueio de tipagem mobile já conhecido. Não há comprovação de deploy/produção ou avaliação com pessoas idosas. Não foram acrescentadas datas de implementação, horas trabalhadas ou atribuições individuais. A próxima fase não foi iniciada.
+
+### Sugestão de PR
+
+**Título:** `docs: consolida a Fase 5 e registra validação integrada e pendências`
+
+**Descrição:** Consolida no README a arquitetura NestJS + Supabase, os fluxos autenticados mobile/admin, o registro transacional de resultados, as regras de privacidade institucional e a execução local. Registra os resultados dos testes direcionados e distingue cobertura automatizada do aceite ponta a ponta remoto ainda pendente. Preserva os checkpoints e as horas informadas das fases anteriores; não altera código de produção.
