@@ -117,6 +117,18 @@ code { overflow-wrap: anywhere; color: #4b596d; }
 .empty-state > span { display: block; font-size: 30px; color: #7f91a2; }
 .empty-state p { color: var(--muted); margin: 12px auto 18px; max-width: 500px; }
 .skeleton { min-height: 160px; background: #e8edf2; border-radius: 8px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.sk-page, .sk-content { display: grid; gap: 26px; }
+.sk { display: block; max-width: 100%; border-radius: 4px; background: linear-gradient(90deg, #e6ebf0 25%, #f2f5f8 37%, #e6ebf0 63%); background-size: 400% 100%; animation: sk-shimmer 1.4s ease-in-out infinite; }
+.sk-panel { padding: 24px; display: grid; gap: 18px; }
+.sk-chart-row { display: grid; gap: 8px; }
+.sk-table { display: grid; }
+.sk-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); gap: 24px; align-items: center; padding: 17px 24px; border-bottom: 1px solid #edf0f4; }
+.sk-head { background: #f8fafb; }
+.sk-stack { display: grid; gap: 9px; }
+.sk-end { justify-items: end; }
+@keyframes sk-shimmer { from { background-position: 100% 50%; } to { background-position: 0 50%; } }
+@media (prefers-reduced-motion: reduce) { .sk { animation: none; } }
 footer { margin: 10px 36px 0; padding: 22px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; }
 .skip-link { position: fixed; top: -100px; left: 12px; z-index: 10; padding: 12px; background: white; }
 .skip-link:focus { top: 12px; }
