@@ -1,12 +1,15 @@
 import Link from 'next/link';
+import type { ReactNode } from 'react';
+import { InfoDialog } from './InfoDialog';
 import type { AdminReport, ExerciseRow, ParticipantRow } from '../services/adminService';
 import type { AdminHistory, ModuleRow } from '@aex/types/admin';
 
 export const percentage = (value: number | null) => value === null ? '—' : `${value.toLocaleString('pt-BR', { maximumFractionDigits: 1 })}%`;
 export const statusLabels = { completed: 'Concluído', started: 'Em andamento', pending: 'Não iniciado' };
 
-export function PageHeading({ title, description, section }: { title: string; description: string; section: string }) {
-  return <header className="page-heading"><p className="eyebrow">AEX / {section}</p><h1>{title}</h1><p>{description}</p></header>;
+export function PageHeading({ title, description, section, info }: { title: string; description: string; section: string; info?: ReactNode }) {
+  return <header className="page-heading"><p className="eyebrow">AEX / {section}</p>
+    {info ? <div className="title-row"><h1>{title}</h1>{info}</div> : <h1>{title}</h1>}<p>{description}</p></header>;
 }
 
 export function EmptyState({ title = 'Nenhum resultado disponível', description = 'Não há respostas para apresentar neste recorte.' }: { title?: string; description?: string }) {
@@ -68,7 +71,7 @@ export function ExerciseTable({ rows }: { rows: readonly ExerciseRow[] }) {
 }
 
 export function MethodNote() {
-  return <aside className="method-note"><h2>Como interpretar estes dados</h2><p>Acertos = respostas corretas ÷ total de respostas. Repetições entram nessa conta; conclusões são contadas uma vez por exercício e participante. Sem respostas, o percentual aparece como “—”. Nenhum indicador comprova segurança digital na vida real.</p><p>Campanhas pertencem à instituição de origem. Práticas livres aparecem somente para participantes vinculados a uma única instituição; com múltiplos vínculos, ficam fora deste relatório.</p><Link href="/simulacoes">Consultar as simulações <span aria-hidden="true">→</span></Link></aside>;
+  return <InfoDialog title="Como interpretar estes dados"><p>Acertos = respostas corretas ÷ total de respostas. Repetições entram nessa conta; conclusões são contadas uma vez por exercício e participante. Sem respostas, o percentual aparece como “—”. Nenhum indicador comprova segurança digital na vida real.</p><p>Campanhas pertencem à instituição de origem. Práticas livres aparecem somente para participantes vinculados a uma única instituição; com múltiplos vínculos, ficam fora deste relatório.</p><Link href="/simulacoes">Consultar as simulações <span aria-hidden="true">→</span></Link></InfoDialog>;
 }
 
 export function ModuleTable({ rows }: { rows: readonly ModuleRow[] }) {

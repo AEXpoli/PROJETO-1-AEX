@@ -15,9 +15,9 @@ export default async function ResultsPage({ searchParams }: { searchParams: Prom
     return `/resultados?${query}`;
   };
   return <>
-    <PageHeading section="Resultados" title="Resultados das simulações" description="Indicadores gerais da organização e histórico de respostas com filtros." />
+    <PageHeading section="Resultados" title="Resultados das simulações" description="Indicadores gerais da organização e histórico de respostas com filtros." info={<MethodNote />} />
     <Metrics report={report} />
-    <div className="report-grid"><section className="panel"><ResultsChart rows={report.exercises} /></section><MethodNote /></div>
+    <section className="panel"><ResultsChart rows={report.exercises} /></section>
     <section className="panel"><div className="panel-heading"><h2>Resumo por exercício</h2><span>{report.source === 'server' ? 'Dados da organização' : 'Dados demonstrativos'}</span></div><ExerciseTable rows={report.exercises} /></section>
     <section className="panel"><div className="panel-heading"><h2>Resumo por módulo</h2></div><ModuleTable rows={report.modules} /></section>
     <section className="panel"><div className="panel-heading"><h2>Histórico de resultados</h2><span>{history.total} respostas</span></div>
