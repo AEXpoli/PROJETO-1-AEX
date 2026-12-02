@@ -16,6 +16,7 @@
     "test:training": "node --experimental-strip-types --test tests/training.test.mjs",
     "test:training-api": "node --experimental-strip-types --test tests/training-api.test.mjs",
     "test:auth": "node --experimental-strip-types --test tests/auth.test.mjs",
+    "test:access-requests": "node --experimental-strip-types --test tests/access-requests.test.mjs",
     "doctor": "expo-doctor",
     "patch:dependencies": "patch-package --error-on-fail"
   },

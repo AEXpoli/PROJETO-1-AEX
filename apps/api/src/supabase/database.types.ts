@@ -458,6 +458,22 @@ export type Database = {
         Args: { p_admin_id: string; p_organization_id: string; p_resource: string; p_participant_id?: string; p_exercise_id?: string; p_page?: number };
         Returns: Json;
       };
+      aex_access_request_options: {
+        Args: { p_user: string };
+        Returns: Json;
+      };
+      aex_request_access: {
+        Args: { p_user: string; p_organization: string };
+        Returns: Json;
+      };
+      aex_list_access_requests: {
+        Args: { p_admin: string; p_organization: string };
+        Returns: Json;
+      };
+      aex_decide_access_request: {
+        Args: { p_admin: string; p_organization: string; p_request: string; p_approve: boolean };
+        Returns: Json;
+      };
       aex_create_admin_invitation: {
         Args: { p_issuer: string; p_organization: string; p_email: string; p_name: string };
         Returns: Json;

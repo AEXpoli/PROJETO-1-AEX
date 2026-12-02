@@ -8,6 +8,7 @@ const links = [
   { href: '/participantes', label: 'Participantes', icon: '◎' },
   { href: '/simulacoes', label: 'Simulações', icon: '▤' },
   { href: '/resultados', label: 'Resultados', icon: '▥' },
+  { href: '/solicitacoes', label: 'Solicitações', icon: '✉' },
 ] as const;
 
 export function Navigation() {

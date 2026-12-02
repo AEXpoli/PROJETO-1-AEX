@@ -8,6 +8,7 @@ import { Icon } from '../components/Icon';
 import { colors, radius, textStyles } from '../theme';
 import { useAuth } from './AuthProvider';
 import { createSingleFlight, validateForm } from './core';
+import { AccessRequestPanel } from './AccessRequestPanel';
 
 type Mode = 'welcome' | 'login' | 'signup' | 'confirm' | 'forgot' | 'resetSent' | 'password';
 
@@ -94,7 +95,8 @@ export function AuthScreen() {
   } else if (auth.state.status === 'blocked' || auth.state.status === 'offline') {
     content = <>
       <Header eyebrow="SUA CONTA" title={auth.state.status === 'blocked' ? 'Aguardando liberação' : 'Não foi possível verificar seu acesso'}
-        description={auth.state.status === 'blocked' ? 'Sua conta foi criada. Peça à instituição que libere seu perfil e vínculo. Você não precisa criar outra conta.' : auth.state.message ?? 'Confira sua conexão. Seu acesso será verificado novamente antes de abrir as atividades.'} />
+        description={auth.state.status === 'blocked' ? 'Sua conta foi criada. Peça acesso à instituição abaixo. Você não precisa criar outra conta.' : auth.state.message ?? 'Confira sua conexão. Seu acesso será verificado novamente antes de abrir as atividades.'} />
+      {auth.state.status === 'blocked' ? <AccessRequestPanel busy={busy} /> : null}
       {button('Verificar novamente', () => { void run(auth.refresh); })}
       {button('Sair desta conta', () => { void run(auth.logout); }, true)}
     </>;

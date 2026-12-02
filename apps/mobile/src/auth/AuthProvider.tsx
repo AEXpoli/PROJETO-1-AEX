@@ -4,6 +4,7 @@ import * as Linking from 'expo-linking';
 import { authConfig, recoveryKey, redirectTo, sessionStorage } from './client';
 import { authMessage, checkAccess, createAccessCoordinator, parseAuthLink } from './core';
 import type { AuthSession, AuthState } from './types';
+import { loadAccessOptions, sendAccessRequest, type AccessOptionsResult, type RequestOutcome } from './accessRequests';
 
 function useAuthValue() {
   const [state, setState] = useState<AuthState>(authConfig ? { status: 'loading' } : { status: 'configuration' });
@@ -187,7 +188,19 @@ function useAuthValue() {
     await logout();
     return null;
   }
-  return { state, linkError, refresh, login, signup, logout, emailAction, verifyCode, updatePassword, getAccessToken, denyAccess };
+  // Access requests run while the account has no membership, so they use the stored session directly.
+  // Stable callbacks: they read only refs and module configuration.
+  const withSession = useCallback(async <T,>(action: (api: string, token: string) => Promise<T>, fallback: T): Promise<T> => {
+    if (!authConfig || signingOut.current) return fallback;
+    try {
+      const { data, error } = await authConfig.client.auth.getSession();
+      if (error || !data.session) return fallback;
+      return await action(authConfig.api, data.session.access_token);
+    } catch { return fallback; }
+  }, []);
+  const accessOptions = useCallback(() => withSession<AccessOptionsResult>((api, token) => loadAccessOptions(api, token), { status: 'session' }), [withSession]);
+  const requestAccess = useCallback((organizationId: string) => withSession<RequestOutcome>((api, token) => sendAccessRequest(api, token, organizationId), 'session'), [withSession]);
+  return { state, linkError, refresh, login, signup, logout, emailAction, verifyCode, updatePassword, getAccessToken, denyAccess, accessOptions, requestAccess };
 }
 
 const AuthContext = createContext<ReturnType<typeof useAuthValue> | null>(null);

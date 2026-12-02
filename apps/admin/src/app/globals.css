@@ -87,6 +87,10 @@ th small { font-weight: 400; font-size: 11px; color: var(--muted); }
 .status { font-size: 11px; padding: 4px 8px; border-radius: 4px; background: #eef1f4; color: #4c5e71; }
 .status.completed { color: #286253; background: #e8f2ed; }
 .status.started { color: #3c5b7a; background: #eaf0f7; }
+.status.approved { color: #286253; background: #e8f2ed; }
+.status.rejected { color: #762c2c; background: #fcf2f2; }
+.request-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.request-actions form { margin: 0; }
 .filters { padding: 20px 24px; display: flex; flex-wrap: wrap; gap: 16px; align-items: end; border-bottom: 1px solid var(--line); }
 .filters label { display: grid; gap: 6px; font-size: 12px; font-weight: 600; flex: 1 1 200px; }
 input, select { width: 100%; border: 1px solid #b8c4d0; border-radius: 5px; padding: 10px 12px; min-height: 44px; background: white; color: var(--navy); }

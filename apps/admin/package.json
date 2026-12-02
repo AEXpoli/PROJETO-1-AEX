@@ -12,6 +12,7 @@
     "test:admin": "node --experimental-strip-types --test tests/admin.test.mjs",
     "test:reporting": "node --experimental-strip-types --test tests/reporting.test.mjs",
     "test:auth": "node --experimental-strip-types --test tests/auth.test.mjs",
+    "test:access-requests": "node --experimental-strip-types --test tests/access-requests.test.mjs",
     "test:auth:http": "node --test tests/auth-http.test.mjs"
   },
   "dependencies": {

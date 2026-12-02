@@ -2,6 +2,13 @@ import { z } from 'zod';
 export { adminReportSchema, adminHistorySchema, adminHistoryQuerySchema, adminSnapshotSchema } from './admin';
 export type { AdminSnapshot } from './admin';
 export {
+  accessRequestOptionsSchema,
+  accessRequestCreatedSchema,
+  createAccessRequestSchema,
+  accessRequestListSchema,
+  accessRequestDecisionSchema,
+} from './access';
+export {
   submitExerciseAttemptSchema,
   recordedExerciseResultSchema,
   attemptsResponseSchema,
