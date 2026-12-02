@@ -74,6 +74,21 @@ Arquivo: `supabase/seeds/educational_demo.sql`. Contém:
 - 3 exercícios publicados: SMS suspeito, Links fraudulentos e Falsa central bancária;
 - 9 alternativas, com um gabarito por exercício.
 
+Ampliação: `supabase/seeds/educational_expansion.sql`. Não altera o módulo 1 (quem
+já o concluiu mantém a conclusão e a conquista). Contém:
+
+- módulo 2 **Mensagens, links e ligações: prática extra**: SMS de pontos expirando,
+  Link encurtado em e-mail de cadastro e Ligação de falso funcionário com motoboy;
+- módulo 3 **WhatsApp e Pix**: Parente com número novo, Pedido de segredo no WhatsApp,
+  Pix recebido por engano, QR Code Pix de taxa de entrega e Ligação pedindo Pix para conta segura;
+- 24 alternativas, uma correta por exercício, em posições variadas, todas com explicação.
+
+O app escolhe o visual pelo título: "Ligação" aparece como ligação e "Link" destaca o
+endereço; os demais aparecem como mensagem. Testes que garantem a qualidade do catálogo
+(categoria, 3 alternativas com 1 correta, explicações, domínios `.invalid`, idempotência,
+pontos e conquista do módulo): `npm run test:content --workspace=@aex/api` e
+`npm run test:content --workspace=@aex/mobile`.
+
 O conteúdo se baseia nos mocks do mobile. Organizações comerciais e banco são
 fictícios; endereços usam `.invalid`. O cenário é a mensagem/situação antes da
 resposta. Explicações educativas ficam somente em `exercise_options.explanation`.
