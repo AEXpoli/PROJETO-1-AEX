@@ -1,6 +1,7 @@
 import { redirect } from 'next/navigation';
 import type { AccessRequestItem } from '@aex/types';
 import { EmptyState, PageHeading } from '../../../components/Report';
+import { PendingButton } from '../../../components/PendingButton';
 import { requireAdmin } from '../../../auth/server';
 import { authConfig } from '../../../auth/config';
 import { AccessError, apiRequest } from '../../../auth/core';
@@ -14,11 +15,11 @@ function Decision({ item }: { item: AccessRequestItem }) {
   return <div className="request-actions">
     <form action={decideAccessRequest}>
       <input type="hidden" name="request_id" value={item.id} /><input type="hidden" name="decision" value="approve" />
-      <button type="submit" aria-label={`Aprovar acesso de ${item.name}`}>Aprovar</button>
+      <PendingButton ariaLabel={`Aprovar acesso de ${item.name}`} pendingLabel="Aprovando…">Aprovar</PendingButton>
     </form>
     <form action={decideAccessRequest}>
       <input type="hidden" name="request_id" value={item.id} /><input type="hidden" name="decision" value="reject" />
-      <button type="submit" className="secondary-button" aria-label={`Recusar acesso de ${item.name}`}>Recusar</button>
+      <PendingButton className="secondary-button" ariaLabel={`Recusar acesso de ${item.name}`} pendingLabel="Recusando…">Recusar</PendingButton>
     </form>
   </div>;
 }

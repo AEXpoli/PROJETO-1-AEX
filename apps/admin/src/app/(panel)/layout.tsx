@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 import { Navigation } from '../../components/Navigation';
+import { PendingButton } from '../../components/PendingButton';
 import { requireAdmin } from '../../auth/server';
 import { logout, selectOrganization } from '../../auth/actions';
 import { reportMode } from '../../services/apiAdminService';
@@ -23,9 +24,9 @@ export default async function PanelLayout({ children }: { children: ReactNode })
         {context.organizations.length > 1 && <form action={selectOrganization} className="organization-form">
           <label htmlFor="organization">Organização</label><select id="organization" name="organization" defaultValue={context.organization.id}>
             {context.organizations.map(org => <option key={org.id} value={org.id}>{org.name}</option>)}
-          </select><button>Selecionar</button>
+          </select><PendingButton pendingLabel="Trocando…">Selecionar</PendingButton>
         </form>}
-        <form action={logout}><button className="secondary-button">Sair da conta</button></form>
+        <form action={logout}><PendingButton className="secondary-button" pendingLabel="Saindo…">Sair da conta</PendingButton></form>
       </div>
       {demo ? <div className="demo-notice"><strong>Ambiente de demonstração.</strong> Participantes e respostas são fictícios. Este modo não apresenta os resultados reais.</div> : null}
       <main id="conteudo" tabIndex={-1}>{children}</main>
