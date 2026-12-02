@@ -1,5 +1,7 @@
 # AEX — Etapa 5.5: respostas, resultados e progresso
 
+> Atualização em 01/12/2026: a migração descrita neste documento já foi aplicada no projeto remoto. Os arquivos locais foram renomeados para as versões geradas pelo Supabase, sem reescrever o histórico interno remoto. As instruções de aplicação abaixo permanecem como referência para outros ambientes.
+
 ## Endpoints
 
 Todos usam o token Supabase Auth, exigem vínculo organizacional atual e enviam
@@ -111,7 +113,7 @@ nesse caso conserve o ID para eventual reconciliação.
 
 ## Migração e ativação
 
-Arquivo local: `supabase/migrations/20261111015515_aex_attempts_progress_transaction.sql`.
+Arquivo local: `supabase/migrations/20261201212857_aex_attempts_progress_transaction.sql`.
 Foi criado pela CLI fixada e **não foi aplicado ao banco remoto nesta entrega**.
 Os endpoints novos exigem essa migração para funcionar no ambiente hospedado.
 
@@ -135,7 +137,7 @@ npm run db:history
 npm run db:dry-run
 ```
 
-A única migração nova esperada é `20261111015515`. Não reaplique a migração
+A única migração nova esperada é `20261201212857`. Não reaplique a migração
 inicial nem altere seu timestamp. Em ambiente autorizado, após revisar o
 dry-run, aplique pelo fluxo da CLI 3.1.0:
 

@@ -1,5 +1,7 @@
 ﻿# AEX — Simulador Antifraude · Grupo G9
 
+**Ativação remota em 01/12/2026:** migrações 5.5/5.7/5.9 aplicadas; um módulo, três exercícios e uma instituição de demonstração disponíveis. Duas contas fictícias foram provisionadas. Login via Supabase Auth, catálogo, gravação pela API NestJS real, reenvio idempotente, progresso (1 atividade/10 pontos), leitura administrativa da mesma tentativa e bloqueios 401/403 foram verificados. Uma tentativa de demonstração foi mantida no banco. Interação visual em Expo Go/navegador permanece pendente. Credenciais estão somente no arquivo local ignorado `.env.demo-accounts`. As migrações locais foram renomeadas para as versões remotas `20261201212857`, `20261201212906` e `20261201212914`, sem alterar seu SQL nem o histórico interno remoto. As pendências de aplicação remota abaixo pertencem ao checkpoint anterior.
+
 ## 1. Apresentação do projeto
 
 **Atualização da Etapa 5.10 — 01/12/2026:** a implementação da Fase 5 está presente no repositório, com integração NestJS + Supabase, autenticação e resultados compartilhados. A validação automatizada da sprint está registrada na seção 16. **O aceite ponta a ponta em Expo Go, Supabase remoto e navegador permanece pendente**; não equivale aos testes locais. Os checkpoints e descrições demonstrativas das seções anteriores à seção 16 são preservados como histórico das Fases 3/4, não como estado atual da integração. Não foram estimadas horas trabalhadas.

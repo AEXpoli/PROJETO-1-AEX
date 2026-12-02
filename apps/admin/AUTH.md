@@ -1,5 +1,7 @@
 # Autenticação administrativa — Etapa 5.7
 
+> Atualização em 01/12/2026: a migração descrita neste documento já foi aplicada no projeto remoto. Os arquivos locais foram renomeados para as versões geradas pelo Supabase, sem reescrever o histórico interno remoto. As instruções de aplicação abaixo permanecem como referência para outros ambientes.
+
 O painel usa Next.js 16.4.2, `@supabase/supabase-js` 2.119.0 e `@supabase/ssr`
 0.12.7. Login e demais operações Auth são Server Actions; não existe cadastro
 público administrativo nem cliente Supabase no navegador.
@@ -54,7 +56,7 @@ Foram acrescentados:
 - `POST /admin-invitations/:id/accept`: exige identidade autenticada; o usuário
   vem exclusivamente do token. Organização e papel vêm do convite persistido.
 
-A migração `20261111155233_aex_admin_invitations.sql` cria uma tabela nova com RLS
+A migração `20261201212906_aex_admin_invitations.sql` cria uma tabela nova com RLS
 e três funções restritas a `service_role`. `anon` e `authenticated` não podem
 ler a tabela nem executar as funções. Nenhuma tabela existente é recriada e
 nenhuma permissão anterior é ampliada.

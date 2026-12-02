@@ -1,5 +1,7 @@
 # Relatórios administrativos — Etapa 5.9
 
+> Atualização em 01/12/2026: a migração descrita neste documento já foi aplicada no projeto remoto. Os arquivos locais foram renomeados para as versões geradas pelo Supabase, sem reescrever o histórico interno remoto. As instruções de aplicação abaixo permanecem como referência para outros ambientes.
+
 As páginas `/`, `/participantes`, `/resultados` e `/simulacoes` consultam a API
 NestJS. Os componentes, gráficos, tabelas e estilos existentes foram preservados.
 Resultados acrescenta uma tabela por módulo e um histórico com filtros por
@@ -31,7 +33,7 @@ API; não adicione essa chave às variáveis do admin. As consultas usam `no-sto
 
 Foi criada com a CLI instalada **3.1.0**:
 
-`supabase/migrations/20261127150919_aex_admin_reporting.sql`
+`supabase/migrations/20261201212914_aex_admin_reporting.sql`
 
 Ela acrescenta somente a função de leitura `aex_admin_read`. Não recria tabelas,
 não modifica resultados históricos, não preenche organizações retroativamente,
