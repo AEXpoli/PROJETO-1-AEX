@@ -32,7 +32,7 @@ describe('Administrative invitations: real PostgreSQL transaction and permission
     db = new PGlite();
     await db.exec('create schema auth; create table auth.users(id uuid primary key,email text,email_confirmed_at timestamptz,invited_at timestamptz); create role anon; create role authenticated; create role service_role bypassrls;');
     const root = resolve(import.meta.dirname, '../../../supabase/migrations');
-    for (const name of ['20261111002325_aex_initial_schema_backend_only.sql', '20261111155233_aex_admin_invitations.sql']) await db.exec(readFileSync(resolve(root, name), 'utf8'));
+    for (const name of ['20261111002325_aex_initial_schema_backend_only.sql', '20261201212906_aex_admin_invitations.sql']) await db.exec(readFileSync(resolve(root, name), 'utf8'));
     await db.exec(`
       insert into auth.users values ('${ADMIN}','admin@example.test',now(),null), ('${TARGET}','invite@example.test',null,now()), ('${OTHER}','other@example.test',now(),null);
       insert into public.organizations(id,name) values ('${A}','Instituição A'), ('${B}','Instituição B');
