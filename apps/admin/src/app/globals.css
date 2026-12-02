@@ -143,6 +143,7 @@ button, nav a, a, input, select, summary, tbody tr { transition: background-colo
 button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
 button:not(:disabled):active { transform: translateY(1px); }
 a:hover { color: #1b4d47; }
+.sidebar a:hover { color: #ffffff; }
 input:hover, select:hover { border-color: #8d9db0; }
 input:focus, select:focus { border-color: #357ba0; box-shadow: 0 0 0 3px rgba(53, 123, 160, .12); }
 nav a:hover span { transform: translateX(2px); }
