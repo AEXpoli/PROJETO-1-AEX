@@ -1,4 +1,4 @@
-﻿# AEX — Simulador Antifraude · Grupo G9
+﻿# AEX — Simulador Antifraude · Grupo G9.
 
 **Ativação remota em 01/12/2026:** migrações 5.5/5.7/5.9 aplicadas; um módulo, três exercícios e uma instituição de demonstração disponíveis. Duas contas fictícias foram provisionadas. Login via Supabase Auth, catálogo, gravação pela API NestJS real, reenvio idempotente, progresso (1 atividade/10 pontos), leitura administrativa da mesma tentativa e bloqueios 401/403 foram verificados. Uma tentativa de demonstração foi mantida no banco. Interação visual em Expo Go/navegador permanece pendente. Credenciais estão somente no arquivo local ignorado `.env.demo-accounts`. As migrações locais foram renomeadas para as versões remotas `20261201212857`, `20261201212906` e `20261201212914`, sem alterar seu SQL nem o histórico interno remoto. As pendências de aplicação remota abaixo pertencem ao checkpoint anterior.
 
@@ -38,11 +38,11 @@ Necessidades consideradas: linguagem direta, textos legíveis, botões grandes, 
 
 Educadores, facilitadores, familiares e cuidadores compõem o público secundário. Os perfis abaixo são hipóteses da proposta, não resultados de entrevistas:
 
-| Perfil de referência | Situação | Necessidade educativa |
-| --- | --- | --- |
-| Pessoa que usa principalmente mensagens | Suposto filho pede transferência de um número novo | Confirmar identidade pelo contato conhecido |
-| Pessoa que utiliza serviços bancários | Suposta central solicita um código | Encerrar o contato e procurar um canal oficial |
-| Facilitador de oficina | Grupo com experiências digitais diferentes | Selecionar temas e discutir dificuldades |
+| Perfil de referência                    | Situação                                           | Necessidade educativa                          |
+| --------------------------------------- | -------------------------------------------------- | ---------------------------------------------- |
+| Pessoa que usa principalmente mensagens | Suposto filho pede transferência de um número novo | Confirmar identidade pelo contato conhecido    |
+| Pessoa que utiliza serviços bancários   | Suposta central solicita um código                 | Encerrar o contato e procurar um canal oficial |
+| Facilitador de oficina                  | Grupo com experiências digitais diferentes         | Selecionar temas e discutir dificuldades       |
 
 A documentação histórica menciona contato parcial em ambientes de estágio e intenção de incluir familiares. Não comprova validação com o público-alvo, consentimentos ou avaliação concluída.
 
@@ -64,17 +64,17 @@ Objetivos específicos:
 
 Os critérios completos permanecem na [proposta acadêmica histórica](docs/projeto-academico.md). A mudança de arquitetura não elimina esses objetivos:
 
-| Requisito original | Situação na evolução atual |
-| --- | --- |
-| RF01 — separar participante e administrador | Aplicações separadas; autorização administrativa ainda planejada |
-| RF02 — configurar treinamento | Fluxo descrito no protótipo; criação/edição não implementada no novo admin |
-| RF03 — apresentar simulação segura | Cenários fictícios, endereços ilustrativos e ausência de contatos externos |
-| RF04 — receber decisão | Alternativas, confirmação e registro pelo mock |
-| RF05 — explicar sinais de alerta | Feedback educativo e destaque da atitude segura |
-| RF06 — registrar tentativa | Persistência local mobile; sem banco compartilhado |
-| RF07 — exibir resultados | Histórico local; admin com dados fictícios independentes |
-| RF08 — disponibilizar guia de incidentes | Requisito original; não implementado como seção própria no mobile atual |
-| RF09 — repetir exercício | Nova tentativa no histórico, sem duplicar pontos pela conclusão |
+| Requisito original                          | Situação na evolução atual                                                 |
+| ------------------------------------------- | -------------------------------------------------------------------------- |
+| RF01 — separar participante e administrador | Aplicações separadas; autorização administrativa ainda planejada           |
+| RF02 — configurar treinamento               | Fluxo descrito no protótipo; criação/edição não implementada no novo admin |
+| RF03 — apresentar simulação segura          | Cenários fictícios, endereços ilustrativos e ausência de contatos externos |
+| RF04 — receber decisão                      | Alternativas, confirmação e registro pelo mock                             |
+| RF05 — explicar sinais de alerta            | Feedback educativo e destaque da atitude segura                            |
+| RF06 — registrar tentativa                  | Persistência local mobile; sem banco compartilhado                         |
+| RF07 — exibir resultados                    | Histórico local; admin com dados fictícios independentes                   |
+| RF08 — disponibilizar guia de incidentes    | Requisito original; não implementado como seção própria no mobile atual    |
+| RF09 — repetir exercício                    | Nova tentativa no histórico, sem duplicar pontos pela conclusão            |
 
 Os requisitos não funcionais originais incluem adaptação a partir de 360 px, texto base de 18 px, controles de pelo menos 44 px, contraste conforme WCAG 2.2 AA, teclado, leitores de tela, linguagem sem culpa, privacidade e recuperação de falhas. São critérios de projeto, **não certificação de acessibilidade**. O mobile adota corpo de texto de 20 px e botões com altura mínima de 60 px. Verificações com pessoas idosas e tecnologias assistivas continuam pendentes.
 
@@ -102,47 +102,47 @@ O modelo original distinguia Treinamento, Cenário e Tentativa, sem identificaç
 
 Inicialmente, o AEX foi desenvolvido como protótipo web. Posteriormente, evoluiu para uma fundação full-stack com aplicativo do participante, painel administrativo e API separados. Android/iOS estavam fora da primeira entrega e passaram ao desenvolvimento posterior, sem invalidar o contexto original.
 
-| Marco verificável | Evidência | Leitura histórica |
-| --- | --- | --- |
-| 13/10/2026 — proposta e protótipo | `d985cc5`; README preservado | Primeira documentação acadêmica e protótipo |
+| Marco verificável                              | Evidência                                 | Leitura histórica                                                 |
+| ---------------------------------------------- | ----------------------------------------- | ----------------------------------------------------------------- |
+| 13/10/2026 — proposta e protótipo              | `d985cc5`; README preservado              | Primeira documentação acadêmica e protótipo                       |
 | 21/10/2026 — checkpoint documental da fundação | `docs/validation.md` e `docs/versions.md` | Registro de validação com bloqueio mobile; não aprovação integral |
-| 03/11/2026 — fundação registrada no Git | `68e710e`; merge `4ff23ff` | Monorepo e aplicações estruturadas |
-| 03/11/2026 — interface, exercícios e animações | `c55deea` | Etapas 4.1 a 4.3 reunidas |
-| 03/11/2026 — progressão | `60984f2` | Etapa 4.4 |
-| 03/11/2026 — persistência e contratos | `d0294df` | Etapa 4.5 |
-| 03/11/2026 — painel administrativo | `d0b8e2b` | Etapa 4.6 |
+| 03/11/2026 — fundação registrada no Git        | `68e710e`; merge `4ff23ff`                | Monorepo e aplicações estruturadas                                |
+| 03/11/2026 — interface, exercícios e animações | `c55deea`                                 | Etapas 4.1 a 4.3 reunidas                                         |
+| 03/11/2026 — progressão                        | `60984f2`                                 | Etapa 4.4                                                         |
+| 03/11/2026 — persistência e contratos          | `d0294df`                                 | Etapa 4.5                                                         |
+| 03/11/2026 — painel administrativo             | `d0b8e2b`                                 | Etapa 4.6                                                         |
 
 Datas de commits indicam registro das entregas, não início/fim do esforço nem horas individuais. A data do checkpoint documental difere da data de registro da fundação no Git; ambas foram preservadas sem inferir um cronograma não documentado.
 
 ### Decisões técnicas e conceituais
 
-| Decisão sustentada pelos registros | Motivo e efeito |
-| --- | --- |
-| Preservar `examples/prototype` | Manter a primeira entrega executável e seu histórico; oito arquivos têm hashes de referência |
-| Separar mobile e admin | Adequar prática e acompanhamento a públicos diferentes |
-| Usar React Native/Expo e Next.js | Atender à evolução mobile e ao painel web na fundação aprovada |
-| Adotar TypeScript, workspaces e pacotes compartilhados | Compartilhar contratos/configurações sem importar código de uma aplicação na outra |
-| Reservar API NestJS centralizada | Concentrar futuramente avaliação confiável, autorização e dados; hoje só há liveness |
-| Introduzir progressão educativa | Incentivar aprendizagem e conclusão, inclusive após erros, sem competição |
-| Manter admin sóbrio | Apresentar indicadores e limites de interpretação sem gamificação visual |
-| Começar com mocks | Desenvolver experiências e contratos antes da integração completa |
+| Decisão sustentada pelos registros                     | Motivo e efeito                                                                              |
+| ------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Preservar `examples/prototype`                         | Manter a primeira entrega executável e seu histórico; oito arquivos têm hashes de referência |
+| Separar mobile e admin                                 | Adequar prática e acompanhamento a públicos diferentes                                       |
+| Usar React Native/Expo e Next.js                       | Atender à evolução mobile e ao painel web na fundação aprovada                               |
+| Adotar TypeScript, workspaces e pacotes compartilhados | Compartilhar contratos/configurações sem importar código de uma aplicação na outra           |
+| Reservar API NestJS centralizada                       | Concentrar futuramente avaliação confiável, autorização e dados; hoje só há liveness         |
+| Introduzir progressão educativa                        | Incentivar aprendizagem e conclusão, inclusive após erros, sem competição                    |
+| Manter admin sóbrio                                    | Apresentar indicadores e limites de interpretação sem gamificação visual                     |
+| Começar com mocks                                      | Desenvolver experiências e contratos antes da integração completa                            |
 
 Não se inferem reuniões ou atribuições individuais. Documentos da Fase 3 reservavam “Fase 4” para banco e autenticação. A instrução posterior priorizou experiência e mocks: **o escopo desta fase substituiu aquele planejamento**, mantendo a infraestrutura como trabalho futuro.
 
 ## 7. Arquitetura e tecnologias
 
-| Componente | Tecnologias registradas | Estado |
-| --- | --- | --- |
-| Participante | React Native 0.88.0, Expo 58.0.16, Expo Router 58.0.24, React 19.3.0, TypeScript | Implementado demonstrativamente; validação mobile parcial |
-| Administração | Next.js 16.4.2, React 19.3.0, TypeScript | Dashboard demonstrativo implementado |
-| API | NestJS 11.2.7 e TypeScript | Parcial: somente `GET /health/live` |
-| Persistência mobile | `expo-file-system` 58.0.10; `localStorage` na prévia web | Local implementada; validação nativa em aparelho pendente |
-| Contratos | `@aex/types`, incluindo `@aex/types/training` | Implementados e usados pelos clientes |
-| Configuração/validação | `@aex/config`; `@aex/validation` com Zod | Base compartilhada; não valida ainda todos os futuros endpoints |
-| Monorepo | npm workspaces, Turborepo 2.11.10, TypeScript 6.0.3 | Implementado; lockfile único |
-| Banco | PostgreSQL e Prisma | Planejados; sem schema, migrations ou integração |
-| Autenticação | Supabase Auth e autorização na API | Planejadas |
-| Hospedagem | Vercel para admin, Render ou equivalente para API, Supabase para dados/Auth | Planejada; sem deploy comprovado nestas etapas |
+| Componente             | Tecnologias registradas                                                          | Estado                                                          |
+| ---------------------- | -------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| Participante           | React Native 0.88.0, Expo 58.0.16, Expo Router 58.0.24, React 19.3.0, TypeScript | Implementado demonstrativamente; validação mobile parcial       |
+| Administração          | Next.js 16.4.2, React 19.3.0, TypeScript                                         | Dashboard demonstrativo implementado                            |
+| API                    | NestJS 11.2.7 e TypeScript                                                       | Parcial: somente `GET /health/live`                             |
+| Persistência mobile    | `expo-file-system` 58.0.10; `localStorage` na prévia web                         | Local implementada; validação nativa em aparelho pendente       |
+| Contratos              | `@aex/types`, incluindo `@aex/types/training`                                    | Implementados e usados pelos clientes                           |
+| Configuração/validação | `@aex/config`; `@aex/validation` com Zod                                         | Base compartilhada; não valida ainda todos os futuros endpoints |
+| Monorepo               | npm workspaces, Turborepo 2.11.10, TypeScript 6.0.3                              | Implementado; lockfile único                                    |
+| Banco                  | PostgreSQL e Prisma                                                              | Planejados; sem schema, migrations ou integração                |
+| Autenticação           | Supabase Auth e autorização na API                                               | Planejadas                                                      |
+| Hospedagem             | Vercel para admin, Render ou equivalente para API, Supabase para dados/Auth      | Planejada; sem deploy comprovado nestas etapas                  |
 
 ```mermaid
 flowchart LR
@@ -185,20 +185,20 @@ docs/                        Histórico e referências técnicas
 
 ## 9. Fases e sprints do desenvolvimento
 
-| Fase | Objetivo e atividades | Entregas/decisões sustentadas | Estado e pendências |
-| --- | --- | --- | --- |
-| 1 — análise do protótipo | Reconhecer limitações da primeira solução | README original registra dados por navegador, ausência de autenticação, treinamento único e chamada textual | **Não localizado relatório autônomo da Fase 1**; datas, horas e divisão do trabalho não documentadas; não se afirma auditoria concluída |
-| 2 — planejamento | Definir arquitetura e migração | Documentos de arquitetura, banco e migração registram clientes separados, API, pacotes e preservação | Sem ata ou sprint autônoma da Fase 2 nos registros consultados; datas/horas a informar; integração planejada |
-| 3 — fundação | Estruturar monorepo, apps mínimos e ferramentas | Workspaces, Turbo, Nest Health, Next/Expo iniciais e protótipo isolado | Checkpoint com builds/testes aprovados e typecheck mobile bloqueado; resolução não comprovada |
-| 4 — experiência e admin | Implementar as seis etapas abaixo | Exercícios, feedback, progressão, persistência, contratos e painel mockado | Implementação demonstrativa registrada; infraestrutura e avaliação de uso real pendentes |
+| Fase                     | Objetivo e atividades                           | Entregas/decisões sustentadas                                                                               | Estado e pendências                                                                                                                     |
+| ------------------------ | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------- |
+| 1 — análise do protótipo | Reconhecer limitações da primeira solução       | README original registra dados por navegador, ausência de autenticação, treinamento único e chamada textual | **Não localizado relatório autônomo da Fase 1**; datas, horas e divisão do trabalho não documentadas; não se afirma auditoria concluída |
+| 2 — planejamento         | Definir arquitetura e migração                  | Documentos de arquitetura, banco e migração registram clientes separados, API, pacotes e preservação        | Sem ata ou sprint autônoma da Fase 2 nos registros consultados; datas/horas a informar; integração planejada                            |
+| 3 — fundação             | Estruturar monorepo, apps mínimos e ferramentas | Workspaces, Turbo, Nest Health, Next/Expo iniciais e protótipo isolado                                      | Checkpoint com builds/testes aprovados e typecheck mobile bloqueado; resolução não comprovada                                           |
+| 4 — experiência e admin  | Implementar as seis etapas abaixo               | Exercícios, feedback, progressão, persistência, contratos e painel mockado                                  | Implementação demonstrativa registrada; infraestrutura e avaliação de uso real pendentes                                                |
 
 ### Cronograma acadêmico original
 
-| Período previsto em 2026 | Atividade planejada | Situação documental |
-| --- | --- | --- |
-| Outubro | Levantamento, público, requisitos, design e arquitetura | Proposta/protótipo e documentos disponíveis; validação com público não comprovada |
-| Novembro | Desenvolvimento, conteúdo, estudos de caso e desafios periódicos | Fase 4 registrada; desafios periódicos não implementados como obrigação |
-| Dezembro | Aplicação prática, usabilidade, métricas e relatório final | Planejado; execução e entrega a informar |
+| Período previsto em 2026 | Atividade planejada                                              | Situação documental                                                               |
+| ------------------------ | ---------------------------------------------------------------- | --------------------------------------------------------------------------------- |
+| Outubro                  | Levantamento, público, requisitos, design e arquitetura          | Proposta/protótipo e documentos disponíveis; validação com público não comprovada |
+| Novembro                 | Desenvolvimento, conteúdo, estudos de caso e desafios periódicos | Fase 4 registrada; desafios periódicos não implementados como obrigação           |
+| Dezembro                 | Aplicação prática, usabilidade, métricas e relatório final       | Planejado; execução e entrega a informar                                          |
 
 A metodologia documentada é incremental: especificação, protótipo, fundação, implementação por etapas e verificações focadas. A avaliação acadêmica prevista observa conclusão sem ajuda, compreensão do feedback e reconhecimento de canais seguros, sem tratar acertos como diagnóstico individual.
 
@@ -209,7 +209,7 @@ As etapas foram confirmadas por consulta dirigida aos arquivos indicados. “Imp
 ### 4.1 — Interface e navegação — implementada
 
 - Identidade verde/creme, tipografia legível, cartões arredondados e botões amplos: [theme.ts](apps/mobile/src/theme.ts) e [ui.tsx](apps/mobile/src/components/ui.tsx).
-- Início com saudação, recomendação, progresso e continuidade; Jornada, Atividades e Perfil nas [rotas de abas](apps/mobile/src/app/(tabs)).
+- Início com saudação, recomendação, progresso e continuidade; Jornada, Atividades e Perfil nas [rotas de abas](<apps/mobile/src/app/(tabs)>).
 - Navegação adaptável à largura e ampliação da fonte, áreas seguras e descrições acessíveis.
 - A jornada apresenta quatro temas, mas apenas **Mensagens com cuidado** tem três exercícios disponíveis; os demais estão em preparação. Não há quatro módulos completos.
 
@@ -232,11 +232,11 @@ Não há evidência de validação dessas animações em aparelho/simulador ou d
 
 A [lógica de progressão](apps/mobile/src/progression/progression.ts) concede **10 pontos por exercício concluído**, uma única vez, independentemente de acerto. Repetições continuam disponíveis sem pontos adicionais; não há ranking nem exigência de sequência diária.
 
-| Conquista | Condição |
-| --- | --- |
-| Primeiro passo | Concluir a primeira atividade |
-| Olhar atento | Concluir uma atividade de phishing |
-| Mais preparado | Concluir um módulo |
+| Conquista      | Condição                           |
+| -------------- | ---------------------------------- |
+| Primeiro passo | Concluir a primeira atividade      |
+| Olhar atento   | Concluir uma atividade de phishing |
+| Mais preparado | Concluir um módulo                 |
 
 Existem barras por módulo, indicadores de conclusão, atualização do início/perfil e [tela de conclusão](apps/mobile/src/app/conclusao/[id].tsx). O resumo considera primeiras conclusões; o histórico posterior contabiliza todas as respostas. Pontos reconhecem aprendizagem e participação, **não desempenho confiável em segurança digital**.
 
@@ -248,26 +248,26 @@ No Android/iOS, o [adaptador nativo](apps/mobile/src/services/progressStorage.ts
 
 O documento versionado contém IDs de tentativa/exercício/alternativa e datas de envio/conclusão, sem nome, texto livre, senhas ou dados bancários. Resultados e recompensas são reconstruídos pelo mock. Alterações futuras de catálogo/formato exigirão migração explícita; limpar os dados do app pode apagar o histórico.
 
-| Contrato público | Finalidade |
-| --- | --- |
-| `Exercise` | Conteúdo público, sem gabarito |
-| `ExerciseAttempt` | ID idempotente, exercício, alternativa e data |
-| `ExerciseResult` | Resultado, explicação, conclusão e origem da avaliação |
-| `TrainingProgress` | Histórico, conclusões, módulos, conquistas e resumo |
-| `Achievement` | Descrição e estado de uma conquista |
-| `ParticipantSummary` | Resumo e contagens por exercício |
-| `TrainingService` | Fronteira assíncrona substituível por adaptador REST |
+| Contrato público     | Finalidade                                             |
+| -------------------- | ------------------------------------------------------ |
+| `Exercise`           | Conteúdo público, sem gabarito                         |
+| `ExerciseAttempt`    | ID idempotente, exercício, alternativa e data          |
+| `ExerciseResult`     | Resultado, explicação, conclusão e origem da avaliação |
+| `TrainingProgress`   | Histórico, conclusões, módulos, conquistas e resumo    |
+| `Achievement`        | Descrição e estado de uma conquista                    |
+| `ParticipantSummary` | Resumo e contagens por exercício                       |
+| `TrainingService`    | Fronteira assíncrona substituível por adaptador REST   |
 
 Os contratos estão em [training.ts](packages/types/src/training.ts). A avaliação usa `demonstrative`; a futura API deverá validar entradas e calcular resultados confiáveis, sem aceitar pontuação ou acerto declarados pelo cliente. A [referência mobile](apps/mobile/README.md) detalha métodos e possíveis endpoints, ainda não implementados.
 
 ### 4.6 — Painel administrativo — implementado com fixtures
 
-| Página | Recursos presentes |
-| --- | --- |
-| `/` — Dashboard | Participantes, respostas, percentual de acertos, percurso concluído e gráficos |
-| `/participantes` | Tabela fictícia, busca e filtro por situação |
-| `/simulacoes` | Catálogo e cenários expansíveis |
-| `/resultados` | Quantidades corretas/incorretas, percentuais e resumo por exercício |
+| Página           | Recursos presentes                                                             |
+| ---------------- | ------------------------------------------------------------------------------ |
+| `/` — Dashboard  | Participantes, respostas, percentual de acertos, percurso concluído e gráficos |
+| `/participantes` | Tabela fictícia, busca e filtro por situação                                   |
+| `/simulacoes`    | Catálogo e cenários expansíveis                                                |
+| `/resultados`    | Quantidades corretas/incorretas, percentuais e resumo por exercício            |
 
 A [base administrativa](apps/admin/src/data/adminFixtures.ts) possui **6 participantes fictícios, 3 simulações e 12 respostas: 7 corretas e 5 incorretas (58,3%)**. A taxa inclui repetições; conclusões contam uma vez por participante/exercício. Sem respostas, o percentual é “—”, não um acerto presumido ou divisão por zero.
 
@@ -284,13 +284,13 @@ npm ci
 npm run build:packages
 ```
 
-| Comando disponível na raiz | Aplicação |
-| --- | --- |
-| `npm start` ou `npm run dev:prototype` | Protótipo em `http://localhost:3000` |
-| `npm run dev:mobile` | Expo/Metro; aparelho ou emulador compatível |
-| `npm run dev:admin` | Admin em `http://localhost:3001` |
-| `npm run dev:api` | API; `http://localhost:3002/health/live` |
-| `npm run dev` | Apps do monorepo com acompanhamento/recompilação de pacotes; não inclui o protótipo |
+| Comando disponível na raiz             | Aplicação                                                                           |
+| -------------------------------------- | ----------------------------------------------------------------------------------- |
+| `npm start` ou `npm run dev:prototype` | Protótipo em `http://localhost:3000`                                                |
+| `npm run dev:mobile`                   | Expo/Metro; aparelho ou emulador compatível                                         |
+| `npm run dev:admin`                    | Admin em `http://localhost:3001`                                                    |
+| `npm run dev:api`                      | API; `http://localhost:3002/health/live`                                            |
+| `npm run dev`                          | Apps do monorepo com acompanhamento/recompilação de pacotes; não inclui o protótipo |
 
 O protótipo não exige instalação de dependências. `node examples/prototype/server.js` também o inicia diretamente. O README arquivado descreve comandos no contexto original; use os atalhos acima no monorepo atual.
 
@@ -302,14 +302,14 @@ Os `.env.example` reservam `NEXT_PUBLIC_API_URL` e `EXPO_PUBLIC_API_URL` para in
 
 Esta seção reúne **execuções anteriores**, não novas verificações. Não foram rodados instalação, build, lint, typecheck, testes ou auditoria de dependências nesta tarefa documental.
 
-| Escopo / momento | Evidência de execução | Limite da conclusão |
-| --- | --- | --- |
-| Fundação — checkpoint de 21/10/2026 | `docs/validation.md`: 8/8 arquivos do protótipo preservados; 23 testes (6 protótipo, 15 schema, 2 HTTP); lint, builds e 20/20 checks Expo Doctor registrados como aprovados | Resultados históricos da fundação, não revalidação da Fase 4 |
-| Mobile — etapas 4.2/4.3 | Registros das execuções desta sequência de desenvolvimento: 18 testes de exercícios e lint aprovados | Sem validação visual das animações em aparelho |
-| Mobile — etapa 4.4 | 11 testes de progressão e lint aprovados | Cálculos/regras, não interação nativa completa |
-| Mobile/contratos — etapa 4.5 | 14 testes de serviço, 11 de progressão e 18 de exercícios: **43** aprovados; lint mobile/types e typecheck de types aprovados | Recuperação simulada com armazenamento injetado; não teste de sistema de arquivos em aparelho |
-| Admin — etapa 4.6 | **11** testes focados, typecheck e lint aprovados | Sem verificação visual no navegador registrada nessa etapa |
-| Typecheck mobile | Continuou falhando nas dependências e em `test-types/dependencies.ts`; últimas verificações não apontaram erros novos no código alterado | Bloqueio não resolvido nem investigado nesta consolidação |
+| Escopo / momento                    | Evidência de execução                                                                                                                                                       | Limite da conclusão                                                                           |
+| ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Fundação — checkpoint de 21/10/2026 | `docs/validation.md`: 8/8 arquivos do protótipo preservados; 23 testes (6 protótipo, 15 schema, 2 HTTP); lint, builds e 20/20 checks Expo Doctor registrados como aprovados | Resultados históricos da fundação, não revalidação da Fase 4                                  |
+| Mobile — etapas 4.2/4.3             | Registros das execuções desta sequência de desenvolvimento: 18 testes de exercícios e lint aprovados                                                                        | Sem validação visual das animações em aparelho                                                |
+| Mobile — etapa 4.4                  | 11 testes de progressão e lint aprovados                                                                                                                                    | Cálculos/regras, não interação nativa completa                                                |
+| Mobile/contratos — etapa 4.5        | 14 testes de serviço, 11 de progressão e 18 de exercícios: **43** aprovados; lint mobile/types e typecheck de types aprovados                                               | Recuperação simulada com armazenamento injetado; não teste de sistema de arquivos em aparelho |
+| Admin — etapa 4.6                   | **11** testes focados, typecheck e lint aprovados                                                                                                                           | Sem verificação visual no navegador registrada nessa etapa                                    |
+| Typecheck mobile                    | Continuou falhando nas dependências e em `test-types/dependencies.ts`; últimas verificações não apontaram erros novos no código alterado                                    | Bloqueio não resolvido nem investigado nesta consolidação                                     |
 
 Os conjuntos de testes se sobrepõem: **não somar 18 + 11 + 43 como casos distintos**. Há 43 casos mobile e 11 admin nos registros finais das respectivas etapas; não foi executada nova suíte conjunta para certificar 54 casos na mesma revisão. As proveniências são explicitadas em [validation.md](docs/validation.md).
 
@@ -336,26 +336,26 @@ A equipe atual é exclusivamente **Bruno, Abner e Túlio**. Nomes completos nos 
 
 O único registro quantitativo localizado informa **2 horas por integrante em 12 a 18/10/2026**. O detalhamento individual continua a informar. A previsão acadêmica de **60 horas por pessoa, 180 horas da equipe**, não representa horas realizadas.
 
-| Semana | Fase | Atividade / entrega documentada | Bruno (h) | Abner (h) | Túlio (h) | Total (h) |
-| --- | --- | --- | --- | --- | --- | --- |
-| 12–18/10/2026 | Proposta e protótipo | Público-alvo, especificação e primeira entrega web; distribuição individual a informar | 2 | 2 | 2 | 6 |
-| A definir | 1 | Análise das limitações; registro autônomo a informar | A informar | A informar | A informar | A informar |
-| A definir | 2 | Planejamento/migração; período a confirmar | A informar | A informar | A informar | A informar |
-| A definir | 3 | Fundação/validação; checkpoint de 21/10 e commit de 03/11 não delimitam esforço semanal | A informar | A informar | A informar | A informar |
-| 02–08/11/2026 (registro em 03/11) | 4.1–4.3 | Interface, exercícios e feedback; `c55deea` reúne as três etapas | A informar | A informar | A informar | A informar |
-| 02–08/11/2026 (registro em 03/11) | 4.4 | Progressão; `60984f2` | A informar | A informar | A informar | A informar |
-| 02–08/11/2026 (registro em 03/11) | 4.5 | Persistência e contratos; `d0294df` | A informar | A informar | A informar | A informar |
-| 02–08/11/2026 (registro em 03/11) | 4.6 | Admin demonstrativo; `d0b8e2b` | A informar | A informar | A informar | A informar |
-| A definir | Consolidação documental | README oficial e contexto dos registros | A informar | A informar | A informar | A informar |
+| Semana                            | Fase                    | Atividade / entrega documentada                                                         | Bruno (h)  | Abner (h)  | Túlio (h)  | Total (h)  |
+| --------------------------------- | ----------------------- | --------------------------------------------------------------------------------------- | ---------- | ---------- | ---------- | ---------- |
+| 12–18/10/2026                     | Proposta e protótipo    | Público-alvo, especificação e primeira entrega web; distribuição individual a informar  | 2          | 2          | 2          | 6          |
+| A definir                         | 1                       | Análise das limitações; registro autônomo a informar                                    | A informar | A informar | A informar | A informar |
+| A definir                         | 2                       | Planejamento/migração; período a confirmar                                              | A informar | A informar | A informar | A informar |
+| A definir                         | 3                       | Fundação/validação; checkpoint de 21/10 e commit de 03/11 não delimitam esforço semanal | A informar | A informar | A informar | A informar |
+| 02–08/11/2026 (registro em 03/11) | 4.1–4.3                 | Interface, exercícios e feedback; `c55deea` reúne as três etapas                        | A informar | A informar | A informar | A informar |
+| 02–08/11/2026 (registro em 03/11) | 4.4                     | Progressão; `60984f2`                                                                   | A informar | A informar | A informar | A informar |
+| 02–08/11/2026 (registro em 03/11) | 4.5                     | Persistência e contratos; `d0294df`                                                     | A informar | A informar | A informar | A informar |
+| 02–08/11/2026 (registro em 03/11) | 4.6                     | Admin demonstrativo; `d0b8e2b`                                                          | A informar | A informar | A informar | A informar |
+| A definir                         | Consolidação documental | README oficial e contexto dos registros                                                 | A informar | A informar | A informar | A informar |
 
 A semana de registro da entrega não determina os dias efetivos de desenvolvimento. A equipe deverá distribuir horas pelas semanas trabalhadas, evitando contar novamente horas do protótipo nas Fases 1/2. Não foram estimadas horas por commits, autoria Git ou tempo de execução do Codex.
 
-| Integrante | Total conhecido | Horas adicionais | Previsão acadêmica original |
-| --- | --- | --- | --- |
-| Bruno | 2 h | A informar | 60 h |
-| Abner | 2 h | A informar | 60 h |
-| Túlio | 2 h | A informar | 60 h |
-| **Equipe** | **6 h conhecidas** | **A informar; não incluídas no total** | **180 h previstas** |
+| Integrante | Total conhecido    | Horas adicionais                       | Previsão acadêmica original |
+| ---------- | ------------------ | -------------------------------------- | --------------------------- |
+| Bruno      | 2 h                | A informar                             | 60 h                        |
+| Abner      | 2 h                | A informar                             | 60 h                        |
+| Túlio      | 2 h                | A informar                             | 60 h                        |
+| **Equipe** | **6 h conhecidas** | **A informar; não incluídas no total** | **180 h previstas**         |
 
 Fontes: [registro no README original](examples/prototype/README.md#5-registro-semanal-de-atividades-e-horas) e [registro histórico de horas](docs/registro-de-horas.md). Nenhum valor desconhecido foi tratado como zero.
 
@@ -374,9 +374,9 @@ Copiar o bloco ao registrar uma nova sprint, sem apagar fases anteriores:
 - Verificações efetivamente executadas e resultados:
 - Pendências e próximos passos:
 
-| Semana | Fase | Atividade | Bruno (h) | Abner (h) | Túlio (h) | Total conhecido (h) |
-| --- | --- | --- | --- | --- | --- | --- |
-| A definir | A informar | A informar | A informar | A informar | A informar | A informar |
+| Semana    | Fase       | Atividade  | Bruno (h)  | Abner (h)  | Túlio (h)  | Total conhecido (h) |
+| --------- | ---------- | ---------- | ---------- | ---------- | ---------- | ------------------- |
+| A definir | A informar | A informar | A informar | A informar | A informar | A informar          |
 
 Detalhamento individual e origem dos valores:
 Totais acumulados conhecidos, sem somar horas pendentes:
@@ -396,19 +396,19 @@ Totais acumulados conhecidos, sem somar horas pendentes:
 
 ## 15. Referências e documentação complementar
 
-| Documento | Papel e preservação |
-| --- | --- |
+| Documento                                           | Papel e preservação                                                                                                                   |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
 | [README do protótipo](examples/prototype/README.md) | Fonte histórica prioritária; protegido por hash em `scripts/verify-prototype.mjs`, mantido sem alteração, inclusive sem inserir links |
-| [Proposta acadêmica](docs/projeto-academico.md) | Requisitos, público, modelo e planejamento da primeira entrega |
-| [Registro de horas](docs/registro-de-horas.md) | Evidência dos valores informados; tabela atual centralizada neste README |
-| [Arquitetura](docs/architecture.md) | Fundação e contexto da evolução posterior |
-| [Desenvolvimento](docs/development.md) | Comandos e detalhes operacionais |
-| [Migração](docs/migration-plan.md) | Plano histórico de preservação/recuperação da Fase 3 |
-| [Banco planejado](docs/database.md) | Modelagem reservada à integração futura |
-| [Validações](docs/validation.md) | Checkpoint histórico e execuções da Fase 4, sem revalidação documental |
-| [Versões](docs/versions.md) | Matriz histórica de 21/10; não uma nova consulta ao registro de pacotes |
-| [Referência mobile](apps/mobile/README.md) | Persistência, contratos e substituição do mock |
-| [Referência admin](apps/admin/README.md) | Fixtures, cálculos e serviço administrativo |
+| [Proposta acadêmica](docs/projeto-academico.md)     | Requisitos, público, modelo e planejamento da primeira entrega                                                                        |
+| [Registro de horas](docs/registro-de-horas.md)      | Evidência dos valores informados; tabela atual centralizada neste README                                                              |
+| [Arquitetura](docs/architecture.md)                 | Fundação e contexto da evolução posterior                                                                                             |
+| [Desenvolvimento](docs/development.md)              | Comandos e detalhes operacionais                                                                                                      |
+| [Migração](docs/migration-plan.md)                  | Plano histórico de preservação/recuperação da Fase 3                                                                                  |
+| [Banco planejado](docs/database.md)                 | Modelagem reservada à integração futura                                                                                               |
+| [Validações](docs/validation.md)                    | Checkpoint histórico e execuções da Fase 4, sem revalidação documental                                                                |
+| [Versões](docs/versions.md)                         | Matriz histórica de 21/10; não uma nova consulta ao registro de pacotes                                                               |
+| [Referência mobile](apps/mobile/README.md)          | Persistência, contratos e substituição do mock                                                                                        |
+| [Referência admin](apps/admin/README.md)            | Fixtures, cálculos e serviço administrativo                                                                                           |
 
 A apresentação inicial é citada conforme as fontes históricas; não foi acrescentada cópia nem inventado link para ela. Nenhuma pesquisa externa foi realizada. READMEs técnicos são mantidos por utilidade específica; apenas este documento apresenta e acompanha o projeto de forma centralizada.
 
@@ -416,18 +416,18 @@ A apresentação inicial é citada conforme as fontes históricas; não foi acre
 
 ### Entregas e estado atual
 
-| Subetapa | Entrega no repositório |
-| --- | --- |
-| 5.1 | Fundação anterior reaproveitada; não reexecutada nem certificada separadamente nesta validação |
-| 5.2 | Configuração Supabase, serviço NestJS, tipos e histórico de migrações SQL |
-| 5.3 | Validação de identidade, autorização por organização, GET /me e provisionamento por operador |
-| 5.4 | Catálogo publicado de módulos/exercícios; seed educativa sem participantes reais |
-| 5.5 | Tentativas, avaliação no servidor, histórico, progresso e conquistas transacionais |
-| 5.6 | Cadastro/login mobile, confirmação, recuperação, persistência de sessão e liberação institucional |
-| 5.7 | Login administrativo, convite/ativação, recuperação, sessão SSR e escolha autorizada de organização |
-| 5.8 | Mobile conectado aos conteúdos e resultados da API, com reenvio idempotente |
-| 5.9 | Dashboard, participantes, simulações e resultados conectados; histórico paginado e métricas institucionais |
-| 5.10 | Testes direcionados e consolidação documental; aceite real em aparelho/navegador ainda pendente |
+| Subetapa | Entrega no repositório                                                                                     |
+| -------- | ---------------------------------------------------------------------------------------------------------- |
+| 5.1      | Fundação anterior reaproveitada; não reexecutada nem certificada separadamente nesta validação             |
+| 5.2      | Configuração Supabase, serviço NestJS, tipos e histórico de migrações SQL                                  |
+| 5.3      | Validação de identidade, autorização por organização, GET /me e provisionamento por operador               |
+| 5.4      | Catálogo publicado de módulos/exercícios; seed educativa sem participantes reais                           |
+| 5.5      | Tentativas, avaliação no servidor, histórico, progresso e conquistas transacionais                         |
+| 5.6      | Cadastro/login mobile, confirmação, recuperação, persistência de sessão e liberação institucional          |
+| 5.7      | Login administrativo, convite/ativação, recuperação, sessão SSR e escolha autorizada de organização        |
+| 5.8      | Mobile conectado aos conteúdos e resultados da API, com reenvio idempotente                                |
+| 5.9      | Dashboard, participantes, simulações e resultados conectados; histórico paginado e métricas institucionais |
+| 5.10     | Testes direcionados e consolidação documental; aceite real em aparelho/navegador ainda pendente            |
 
 ### Arquitetura e autenticação
 
@@ -461,11 +461,11 @@ O modo real do admin é padrão. `ADMIN_DATA_MODE=demo` habilita exclusivamente 
 
 Use os exemplos específicos de cada aplicação, sem copiar o `.env` privilegiado para frontends:
 
-| Aplicação / arquivo local | Variáveis |
-| --- | --- |
-| API — `apps/api/.env` | `PORT=3002`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_SITE_URL=http://localhost:3001` |
+| Aplicação / arquivo local       | Variáveis                                                                                                                                                           |
+| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| API — `apps/api/.env`           | `PORT=3002`, `SUPABASE_URL`, `SUPABASE_SECRET_KEY`, `ADMIN_SITE_URL=http://localhost:3001`                                                                          |
 | Admin — `apps/admin/.env.local` | `API_URL=http://localhost:3002`, `ADMIN_SITE_URL=http://localhost:3001`, `ADMIN_DATA_MODE=real`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
-| Mobile — `apps/mobile/.env` | `EXPO_PUBLIC_API_URL=http://IP_LAN_DO_COMPUTADOR:3002`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY` |
+| Mobile — `apps/mobile/.env`     | `EXPO_PUBLIC_API_URL=http://IP_LAN_DO_COMPUTADOR:3002`, `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                                          |
 
 No frontend, use somente a chave pública `sb_publishable_`. Nunca versione segredos ou arquivos `.env`. O celular precisa alcançar o computador na mesma rede: localhost no celular não aponta para a API do computador. Use HTTPS em ambientes distribuídos. As URLs de confirmação/recuperação precisam corresponder ao ambiente, conforme os guias de Auth abaixo.
 
@@ -486,15 +486,15 @@ Guias operacionais: [Supabase](supabase/README.md), [Auth da API e provisionamen
 
 Foram utilizados scripts existentes, sem auditoria geral ou investigação de bloqueios antigos. Os testes de clientes usam transporte simulado; os testes SQL executam as migrações em PostgreSQL/PGlite local. Os testes de relatórios registram tentativas com a função transacional e verificam a leitura administrativa desses mesmos registros, cobrindo o trecho gravação → relatório no banco local.
 
-| Script | Resultado observado |
-| --- | --- |
-| API `test:attempts` | 31 testes HTTP/SDK e 16 testes SQL aprovados |
-| API `test:reporting` | 11 testes HTTP/SDK e 9 testes SQL aprovados |
-| API `test:admin-auth` | 30 testes HTTP/SDK e 11 testes SQL aprovados |
-| Mobile `test:auth` | 21 aprovados |
-| Mobile `test:training-api` | 18 aprovados |
-| Admin `test:auth` | 11 aprovados |
-| Admin `test:reporting` | 7 aprovados |
+| Script                     | Resultado observado                          |
+| -------------------------- | -------------------------------------------- |
+| API `test:attempts`        | 31 testes HTTP/SDK e 16 testes SQL aprovados |
+| API `test:reporting`       | 11 testes HTTP/SDK e 9 testes SQL aprovados  |
+| API `test:admin-auth`      | 30 testes HTTP/SDK e 11 testes SQL aprovados |
+| Mobile `test:auth`         | 21 aprovados                                 |
+| Mobile `test:training-api` | 18 aprovados                                 |
+| Admin `test:auth`          | 11 aprovados                                 |
+| Admin `test:reporting`     | 7 aprovados                                  |
 
 Total desta execução: **165 testes aprovados**, sem falhas nas suítes executadas. Não foi rodado o teste HTTP opcional do Next sem servidor configurado, evitando registrar um teste pulado como aprovação.
 
