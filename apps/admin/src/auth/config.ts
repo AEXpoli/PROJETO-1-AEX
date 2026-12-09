@@ -12,7 +12,9 @@ export function authConfig() {
   if (!url || !key?.startsWith('sb_publishable_') || !api || !site) throw new Error('Configuração administrativa incompleta.');
   for (const value of [url, api, site]) {
     const parsed = new URL(value);
-    if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.search || parsed.hash || parsed.pathname !== '/') throw new Error('URL inválida.');
+    // Só a API pode ter caminho: na Vercel (Services) ela fica em https://<projeto>/api.
+    const pathAllowed = value === api && /^(\/[a-z0-9-]+)*\/?$/.test(parsed.pathname);
+    if (!['https:', 'http:'].includes(parsed.protocol) || parsed.username || parsed.password || parsed.search || parsed.hash || (parsed.pathname !== '/' && !pathAllowed)) throw new Error('URL inválida.');
     // Supabase exige HTTPS; fora de produção, aceita HTTP só para o Supabase local (Docker) na rede local.
     const localSupabase = value === url && process.env.NODE_ENV !== 'production' && isLocalHost(parsed.hostname);
     if ((value === url || process.env.NODE_ENV === 'production') && parsed.protocol !== 'https:' && !localSupabase) throw new Error('HTTPS obrigatório.');

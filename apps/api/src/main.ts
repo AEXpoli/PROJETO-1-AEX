@@ -9,6 +9,9 @@ async function bootstrap(): Promise<void> {
   const port = portSchema.parse(process.env.PORT ?? 3002);
   const app = await NestFactory.create(AppModule);
   app.enableShutdownHooks();
+  // Na Vercel (Services), as rotas chegam com o prefixo do rewrite (/api/...).
+  const prefix = process.env.API_PREFIX?.trim().replace(/^\/+|\/+$/g, '');
+  if (prefix) app.setGlobalPrefix(prefix);
   await app.listen(port, '0.0.0.0');
 }
 

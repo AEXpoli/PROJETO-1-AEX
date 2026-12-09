@@ -73,6 +73,18 @@ test('configuração rejeita chave privilegiada e URLs contendo credenciais', ()
   } finally { process.env = original; }
 });
 
+test('API pode ter caminho (Vercel Services); site e Supabase não', () => {
+  const original = process.env;
+  const base = { ...original, NODE_ENV: 'production', NEXT_PUBLIC_SUPABASE_URL: 'https://example.supabase.co', NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', API_URL: 'https://admin.example.test/api', ADMIN_SITE_URL: 'https://admin.example.test' };
+  try {
+    process.env = { ...base }; assert.equal(authConfig().api, 'https://admin.example.test/api');
+    process.env = { ...base, API_URL: 'https://admin.example.test/api/' }; assert.equal(authConfig().api, 'https://admin.example.test/api');
+    process.env = { ...base, API_URL: 'https://admin.example.test/api?x=1' }; assert.throws(authConfig);
+    process.env = { ...base, ADMIN_SITE_URL: 'https://admin.example.test/painel' }; assert.throws(authConfig);
+    process.env = { ...base, NEXT_PUBLIC_SUPABASE_URL: 'https://example.supabase.co/rest' }; assert.throws(authConfig);
+  } finally { process.env = original; }
+});
+
 test('HTTP no Supabase só fora de produção e só na rede local', () => {
   const original = process.env;
   const base = { ...original, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', API_URL: 'http://localhost:3002', ADMIN_SITE_URL: 'http://localhost:3001' };

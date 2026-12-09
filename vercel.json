@@ -11,11 +11,13 @@
           "format": "url",
           "env": "API_INTERNAL_URL"
         }
-      ]
+      ],
+      "buildCommand": "cd ../.. && npm run build:packages && npm run build --workspace=@aex/admin"
     },
     "api": {
       "root": "apps/api",
-      "framework": "nestjs"
+      "framework": "nestjs",
+      "buildCommand": "cd ../.. && npm run build:packages && npm run build --workspace=@aex/api"
     }
   },
   "rewrites": [
