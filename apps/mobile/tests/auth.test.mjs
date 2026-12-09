@@ -33,6 +33,17 @@ test('configuração aceita apenas chave publishable e URLs sem credenciais', ()
   assert.throws(() => readPublicConfig('https://example.supabase.co', 'sb_publishable_test', 'https://user:password@example.test'));
 });
 
+test('HTTP no Supabase só em desenvolvimento e só na rede local', () => {
+  const dev = { allowLocalSupabase: true };
+  for (const url of ['http://192.168.15.12:54321', 'http://127.0.0.1:54321', 'http://localhost:54321', 'http://10.0.0.5:54321', 'http://172.20.1.2:54321']) {
+    assert.equal(readPublicConfig(url, 'sb_publishable_test', 'http://192.168.15.12:3002', dev).url, new URL(url).origin, url);
+    assert.throws(() => readPublicConfig(url, 'sb_publishable_test', 'http://192.168.15.12:3002'), url);
+  }
+  for (const url of ['http://example.supabase.co', 'http://172.32.0.1:54321', 'http://192.169.0.1:54321', 'http://8.8.8.8']) {
+    assert.throws(() => readPublicConfig(url, 'sb_publishable_test', 'http://localhost:3002', dev), url);
+  }
+});
+
 test('mensagens traduzem conta não confirmada, credenciais e links expirados sem refletir texto remoto', () => {
   assert.match(authMessage({ code: 'email_not_confirmed' }), /Confirme/);
   assert.match(authMessage({ code: 'invalid_credentials' }), /não conferem/);

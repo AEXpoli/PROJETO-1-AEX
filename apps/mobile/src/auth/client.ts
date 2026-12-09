@@ -18,7 +18,7 @@ export const recoveryKey = 'aex-auth-recovery';
 function configure() {
   try {
     const config = readPublicConfig(process.env.EXPO_PUBLIC_SUPABASE_URL,
-      process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY, process.env.EXPO_PUBLIC_API_URL);
+      process.env.EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY, process.env.EXPO_PUBLIC_API_URL, { allowLocalSupabase: __DEV__ });
     if (!__DEV__ && !config.api.startsWith('https://')) throw new Error('HTTPS obrigatório.');
     return { client: createNativeClient(config.url, config.key, sessionStorage), api: config.api };
   } catch { return null; }

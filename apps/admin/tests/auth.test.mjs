@@ -73,6 +73,23 @@ test('configuração rejeita chave privilegiada e URLs contendo credenciais', ()
   } finally { process.env = original; }
 });
 
+test('HTTP no Supabase só fora de produção e só na rede local', () => {
+  const original = process.env;
+  const base = { ...original, NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: 'sb_publishable_test', API_URL: 'http://localhost:3002', ADMIN_SITE_URL: 'http://localhost:3001' };
+  try {
+    for (const url of ['http://127.0.0.1:54321', 'http://localhost:54321', 'http://192.168.15.4:54321']) {
+      process.env = { ...base, NODE_ENV: 'development', NEXT_PUBLIC_SUPABASE_URL: url };
+      assert.equal(authConfig().url, url, url);
+      process.env = { ...base, NODE_ENV: 'production', NEXT_PUBLIC_SUPABASE_URL: url, API_URL: 'https://api.example.test', ADMIN_SITE_URL: 'https://admin.example.test' };
+      assert.throws(authConfig, url);
+    }
+    for (const url of ['http://example.supabase.co', 'http://172.32.0.1:54321', 'http://8.8.8.8']) {
+      process.env = { ...base, NODE_ENV: 'development', NEXT_PUBLIC_SUPABASE_URL: url };
+      assert.throws(authConfig, url);
+    }
+  } finally { process.env = original; }
+});
+
 test('logout identifica todos os chunks de sessão, sem apagar cookies de outras aplicações', () => {
   for (const name of ['aex-admin-auth','aex-admin-auth.0','aex-admin-auth.1','aex-admin-auth-code-verifier']) assert.equal(isSessionCookie(name),true);
   assert.equal(isSessionCookie('aex-admin-auth-other-app'),true);

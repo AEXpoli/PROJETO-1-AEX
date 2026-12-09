@@ -31,11 +31,24 @@ export function validateForm(mode: 'login' | 'signup' | 'email' | 'password', va
   return null;
 }
 
-export function readPublicConfig(url: string | undefined, key: string | undefined, api: string | undefined) {
+/** Loopback ou rede privada (RFC 1918): onde roda o Supabase local de desenvolvimento. */
+function isLocalHost(hostname: string) {
+  return hostname === 'localhost' || /^127\./.test(hostname) || /^10\./.test(hostname) ||
+    /^192\.168\./.test(hostname) || /^172\.(1[6-9]|2\d|3[01])\./.test(hostname);
+}
+
+/**
+ * Supabase exige HTTPS. Exceção só com allowLocalSupabase (passado como __DEV__):
+ * HTTP para o Supabase local (Docker) em endereço da rede local, nunca da internet.
+ */
+export function readPublicConfig(url: string | undefined, key: string | undefined, api: string | undefined,
+  { allowLocalSupabase = false }: { allowLocalSupabase?: boolean } = {}) {
   if (!url || !key?.startsWith('sb_publishable_') || !api) throw new Error('Configuração pública ausente.');
   const supabaseUrl = new URL(url);
   const apiUrl = new URL(api);
-  if (supabaseUrl.protocol !== 'https:' || !['https:', 'http:'].includes(apiUrl.protocol) ||
+  const secureSupabase = supabaseUrl.protocol === 'https:' ||
+    (allowLocalSupabase && supabaseUrl.protocol === 'http:' && isLocalHost(supabaseUrl.hostname));
+  if (!secureSupabase || !['https:', 'http:'].includes(apiUrl.protocol) ||
     supabaseUrl.username || supabaseUrl.password || apiUrl.username || apiUrl.password ||
     supabaseUrl.search || supabaseUrl.hash || apiUrl.search || apiUrl.hash) throw new Error('Configuração pública inválida.');
   return { url: supabaseUrl.origin, key, api: api.replace(/\/$/, '') };
