@@ -6,6 +6,8 @@ export type ParticipantExercise = Pick<Exercise, 'id' | 'moduleId' | 'title' | '
   sortOrder: number;
 };
 
+export type ScenarioChannel = 'chat' | 'sms' | 'email' | 'call';
+
 export interface LearningModule {
   id: string;
   title: string;
@@ -24,6 +26,16 @@ export interface Exercise {
     sender: string;
     message: string;
     address?: string;
+    /** Dicas visuais derivadas do texto no app; nunca influenciam a avaliação. */
+    channel?: ScenarioChannel;
+    /** Nota fora da mensagem, por exemplo quem diz ser o remetente. */
+    context?: string;
+    /** Assunto, apenas para e-mail. */
+    subject?: string;
+    /** Narração depois da mensagem, fora do balão. */
+    note?: string;
+    /** Balões da conversa ou falas da ligação, sem o prefixo "Mensagem fictícia…". */
+    parts?: readonly string[];
   };
   question: string;
   options: readonly ExerciseOption[];

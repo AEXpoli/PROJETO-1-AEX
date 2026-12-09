@@ -13,7 +13,11 @@ const symbols = {
   arrow: { ios: 'arrow.right', android: 'arrow_forward' },
   back: { ios: 'arrow.left', android: 'arrow_back' },
   clock: { ios: 'clock', android: 'schedule' },
-} satisfies Record<string, SymbolViewProps['name']>;
+  person: { ios: 'person.fill', android: 'person' },
+  phone: { ios: 'phone.fill', android: 'call' },
+  phoneDown: { ios: 'phone.down.fill', android: 'call_end' },
+  mail: { ios: 'envelope.fill', android: 'mail' },
+  info: { ios: 'info.circle', android: 'info' },} satisfies Record<string, SymbolViewProps['name']>;
 
 export type IconName = keyof typeof symbols;
 

@@ -1,6 +1,9 @@
 import type { Exercise, ExerciseAttempt, LearningModule, ParticipantExercise, RecordedExerciseResult, TrainingProgress, TrainingService } from '@aex/types/training';
 import { achievementsResponseSchema, attemptsResponseSchema, contentIdSchema, learningModuleSchema, learningModulesResponseSchema, participantExerciseSchema, participantExercisesResponseSchema, participantProgressSchema, recordedExerciseResultSchema, submitExerciseAttemptSchema } from '@aex/validation';
 import type { SessionStorage } from '../auth/types';
+import { describeScenario, findAddresses } from './scenarioPresentation.ts';
+
+const CHANNEL_LABELS = { chat: 'Conversa fictícia', sms: 'Mensagem de texto fictícia', email: 'E-mail fictício', call: 'Ligação fictícia' } as const;
 
 export class TrainingError extends Error {
   readonly kind: 'network' | 'session' | 'forbidden' | 'unavailable' | 'invalid' | 'pending' | 'storage' | 'rejected';
@@ -25,10 +28,17 @@ export interface ApiTrainingService extends TrainingService {
 export function presentExercise(value: ParticipantExercise): Exercise {
   const title = value.title.toLocaleLowerCase('pt-BR');
   const kind = /liga[cç][aã]o|central banc[aá]ria/.test(`${title} ${value.scenario.toLocaleLowerCase('pt-BR')}`) ? 'call' : /link/.test(title) ? 'link' : 'sms';
-  const address = kind === 'link' ? value.scenario.match(/https?:\/\/[^\s]+/)?.[0].replace(/[.,;!]$/, '') : undefined;
+  const shown = describeScenario(value.scenario, kind === 'call');
+  // Qualquer endereço ganha o aviso de que é fictício, não só nos exercícios de link.
+  const address = findAddresses(value.scenario)[0];
   return { id: value.id, moduleId: value.moduleId, title: value.title, question: value.question, options: value.options,
-    category: kind === 'call' ? 'social-engineering' : 'phishing', introduction: 'Leia a situação fictícia e escolha uma alternativa, no seu ritmo.',
-    scenario: { kind, label: kind === 'call' ? 'Ligação fictícia' : kind === 'link' ? 'Endereço para observar' : 'Mensagem para observar', sender: 'Situação educativa', message: value.scenario, ...(address ? { address } : {}) },
+    category: kind === 'call' ? 'social-engineering' : 'phishing',
+    introduction: kind === 'call' ? 'Uma ligação fictícia vai chegar. Atenda para ver o que a pessoa diz e depois escolha uma alternativa, no seu ritmo.' : 'Leia a situação fictícia e escolha uma alternativa, no seu ritmo.',
+    scenario: {
+      kind, label: CHANNEL_LABELS[shown.channel], sender: shown.sender, message: value.scenario, ...(address ? { address } : {}),
+      channel: shown.channel, parts: shown.parts,
+      ...(shown.context ? { context: shown.context } : {}), ...(shown.subject ? { subject: shown.subject } : {}), ...(shown.note ? { note: shown.note } : {}),
+    },
     takeaway: '',
   };
 }
