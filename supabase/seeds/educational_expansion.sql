@@ -23,7 +23,7 @@ insert into public.exercises (id, module_id, title, scenario, question, sort_ord
  'Qual é o sinal de alerta mais importante neste endereço?', 1, 'published', 'phishing'),
 ('a5400000-0000-4000-8000-000000000106', 'a5400000-0000-4000-8000-000000000002',
  'Ligação de falso funcionário com motoboy',
- 'Ligação fictícia: alguém diz ser do setor de segurança do Banco Aurora e afirma que seu cartão foi clonado. Pede que você corte o cartão ao meio, sem atingir o chip, e entregue a um motoboy que vai passar na sua casa para “fazer a perícia”.',
+ 'Ligação fictícia de alguém que diz ser do setor de segurança do Banco Aurora: Seu cartão foi clonado. Para sua segurança, corte o cartão ao meio, sem atingir o chip. Um motoboy do banco vai passar na sua casa para buscar o cartão e fazer a perícia.',
  'Qual é a ação mais segura?', 2, 'published', 'social-engineering'),
 ('a5400000-0000-4000-8000-000000000107', 'a5400000-0000-4000-8000-000000000003',
  'Parente com número novo',
@@ -43,7 +43,7 @@ insert into public.exercises (id, module_id, title, scenario, question, sort_ord
  'Antes de pagar uma cobrança por Pix, o que você deve conferir?', 3, 'published', 'phishing'),
 ('a5400000-0000-4000-8000-000000000111', 'a5400000-0000-4000-8000-000000000003',
  'Ligação pedindo Pix para conta segura',
- 'Ligação fictícia: uma pessoa diz ser da central de segurança do Banco Aurora. Ela afirma que sua conta foi invadida e que, para proteger seu dinheiro, você precisa transferir todo o saldo por Pix para uma “conta segura” do banco, ainda durante a ligação.',
+ 'Ligação fictícia de alguém que diz ser da central de segurança do Banco Aurora: Sua conta foi invadida. Para proteger seu dinheiro, transfira agora todo o saldo por Pix para uma conta segura do banco. Não desligue: fazemos tudo durante esta ligação.',
  'Qual é a ação mais segura?', 4, 'published', 'social-engineering')
 on conflict (id) do nothing;
 
