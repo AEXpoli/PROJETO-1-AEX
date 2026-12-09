@@ -6,7 +6,10 @@
         "name": "next"
       }
     ],
-    "types": ["node", "react", "react-dom"]
+    "types": ["node", "react", "react-dom"],
+    // Na Vercel, os tipos do @supabase/auth-js (webauthn.dom.d.ts) não batem com o lib DOM
+    // sob exactOptionalPropertyTypes. São tipos de dependência, não do nosso código.
+    "skipLibCheck": true
   },
   "include": ["next-env.d.ts", "next.config.ts", "src/**/*.ts", "src/**/*.tsx"],
   "exclude": ["node_modules"]
