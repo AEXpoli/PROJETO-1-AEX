@@ -30,3 +30,16 @@ export const portSchema = z
   .pipe(z.number().int().min(1).max(65535));
 
 export type PortInput = z.input<typeof portSchema>;
+export {
+  composeScenario,
+  describeScenario,
+  scenarioIsCall,
+  findAddresses,
+  splitAddresses,
+  chunk,
+  singleLine,
+  UNKNOWN_NUMBER,
+  UNKNOWN_SENDER,
+} from './scenario';
+export type { ScenarioPresentation } from './scenario';
+export { exerciseDraftSchema, createdExerciseSchema, draftIssues, SENDER_MODES, DRAFT_LIMITS } from './authoring';

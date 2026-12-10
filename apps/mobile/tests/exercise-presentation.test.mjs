@@ -4,6 +4,7 @@ import { resolve } from 'node:path';
 import test from 'node:test';
 import { presentExercise } from '../src/services/apiTrainingService.ts';
 import { chunk, splitAddresses } from '../src/services/scenarioPresentation.ts';
+import { composeScenario } from '@aex/validation';
 
 // Reads titles/scenarios straight from the seeds, so new content is checked against the app's visual hints.
 const seeds = ['educational_demo.sql', 'educational_expansion.sql', 'educational_variety.sql']
@@ -123,4 +124,34 @@ test('a resposta certa varia: posição, situações legítimas e o que fazer de
   assert.ok(answers.filter(label => !/oficial/i.test(label)).length >= 3, 'ao menos 3 respostas sem "canal oficial"');
   assert.ok(answers.some(label => /responder normalmente|Digitar o código/.test(label)), 'há mensagem legítima');
   assert.ok(answers.some(label => /devolução|Avisar logo a família/.test(label)), 'há "e agora?"');
+});
+
+// Exercícios criados no painel: o texto montado por composeScenario precisa virar a tela certa no app.
+const draft = (channel, senderMode, sender, extra = {}) => ({ channel, senderMode, sender, subject: '', message: 'Olá! Tudo bem? Preciso de um favor urgente. Me chama aqui.', ...extra });
+const composed = (title, value) => presentExercise({ id: 'a5400000-0000-4000-8000-0000000000ff', moduleId: 'a5400000-0000-4000-8000-000000000004', title, scenario: composeScenario(value), question: 'O que fazer?', sortOrder: 0, options: [] }).scenario;
+test('exercícios do painel aparecem no canal e com o remetente escolhidos', () => {
+  const cases = [
+    [draft('chat', 'unknown', ''), 'chat', 'Número desconhecido', undefined],
+    [draft('chat', 'named', 'ana Paula'), 'chat', 'Ana Paula', 'Ana Paula, contato salvo no celular.'],
+    [draft('chat', 'claims', 'sua filha'), 'chat', 'Filha', 'Um contato que diz ser sua filha.'],
+    [draft('sms', 'unknown', ''), 'sms', 'Número desconhecido', undefined],
+    [draft('sms', 'named', 'Banco Azul'), 'sms', 'Banco Azul', undefined],
+    [draft('email', 'unknown', '', { subject: 'Sua conta será bloqueada' }), 'email', 'Remetente desconhecido', undefined],
+    [draft('email', 'named', 'Loja Online', { subject: 'Pedido confirmado' }), 'email', 'Loja Online', undefined],
+    [draft('call', 'unknown', ''), 'call', 'Número desconhecido', undefined],
+    [draft('call', 'claims', 'da Central do Banco Azul'), 'call', 'Banco Azul', 'Quem liga é uma pessoa que diz ser da Central do Banco Azul.'],
+  ];
+  for (const [value, channel, sender, context] of cases) {
+    // O título não cita o canal: a tela vem só do texto montado.
+    const shown = composed('Exercício novo', value);
+    assert.equal(shown.channel, channel, `${value.channel}/${value.senderMode}`);
+    assert.equal(shown.kind === 'call', channel === 'call', `${value.channel}/${value.senderMode}`);
+    assert.equal(shown.sender, sender, `${value.channel}/${value.senderMode}`);
+    assert.equal(shown.context, context, `${value.channel}/${value.senderMode}`);
+    assert.equal(shown.parts.join(' '), value.message, `${value.channel}/${value.senderMode}`);
+  }
+  assert.equal(composed('E-mail', draft('email', 'unknown', '', { subject: 'Pedido confirmado' })).subject, 'Pedido confirmado');
+});
+test('mensagem que cita uma ligação continua sendo mensagem', () => {
+  assert.equal(composed('Ligação perdida', { ...draft('sms', 'unknown', ''), message: 'Você perdeu uma ligação do banco. Retorne agora.' }).kind, 'sms');
 });

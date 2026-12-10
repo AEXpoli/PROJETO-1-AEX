@@ -1,7 +1,7 @@
 import type { Exercise, ExerciseAttempt, LearningModule, ParticipantExercise, RecordedExerciseResult, TrainingProgress, TrainingService } from '@aex/types/training';
 import { achievementsResponseSchema, attemptsResponseSchema, contentIdSchema, learningModuleSchema, learningModulesResponseSchema, participantExerciseSchema, participantExercisesResponseSchema, participantProgressSchema, recordedExerciseResultSchema, submitExerciseAttemptSchema } from '@aex/validation';
 import type { SessionStorage } from '../auth/types';
-import { describeScenario, findAddresses } from './scenarioPresentation.ts';
+import { describeScenario, findAddresses, scenarioIsCall } from './scenarioPresentation.ts';
 
 const CHANNEL_LABELS = { chat: 'Conversa fictícia', sms: 'Mensagem de texto fictícia', email: 'E-mail fictício', call: 'Ligação fictícia' } as const;
 
@@ -27,7 +27,7 @@ export interface ApiTrainingService extends TrainingService {
 /** Visual hints only; correctness and points never depend on this mapping. */
 export function presentExercise(value: ParticipantExercise): Exercise {
   const title = value.title.toLocaleLowerCase('pt-BR');
-  const kind = /liga[cç][aã]o|central banc[aá]ria/.test(`${title} ${value.scenario.toLocaleLowerCase('pt-BR')}`) ? 'call' : /link/.test(title) ? 'link' : 'sms';
+  const kind = scenarioIsCall(value.title, value.scenario) ? 'call' : /link/.test(title) ? 'link' : 'sms';
   const shown = describeScenario(value.scenario, kind === 'call');
   // Qualquer endereço ganha o aviso de que é fictício, não só nos exercícios de link.
   const address = findAddresses(value.scenario)[0];

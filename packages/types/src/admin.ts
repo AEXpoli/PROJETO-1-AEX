@@ -1,4 +1,4 @@
-import type { LearningModule, ParticipantExercise, ParticipantSummary } from './training';
+import type { LearningModule, ParticipantExercise, ParticipantSummary, ScenarioChannel } from './training';
 
 export interface ResultMetrics { responses: number; correct: number; incorrect: number; accuracy: number | null }
 export interface AdminParticipant { id: string; name: string; group: string | null }
@@ -24,3 +24,23 @@ export interface AdminHistory {
   source: 'server' | 'demonstrative'; organizationId: string | null;
   entries: AdminHistoryEntry[]; total: number; page: number; pageSize: number;
 }
+
+/** Autoria de exercícios no painel. O conteúdo é do catálogo, compartilhado por todo o aplicativo. */
+export type ScenarioSenderMode = 'unknown' | 'named' | 'claims';
+/** Só a alternativa ideal conta como acerto; as outras diferem na explicação mostrada. */
+export type ExerciseOptionLevel = 'ideal' | 'partial' | 'wrong';
+export interface ExerciseDraftOption { text: string; level: ExerciseOptionLevel; explanation: string }
+export interface ExerciseDraft {
+  moduleId: string;
+  title: string;
+  channel: ScenarioChannel;
+  senderMode: ScenarioSenderMode;
+  /** Nome ou "diz ser…"; vazio quando senderMode é unknown. */
+  sender: string;
+  /** Só para e-mail; vazio nos outros canais. */
+  subject: string;
+  message: string;
+  question: string;
+  options: ExerciseDraftOption[];
+}
+export interface CreatedExercise { id: string; moduleId: string; title: string }
