@@ -7,6 +7,6 @@ export default function DashboardLoading() {
     <div className="overview-context"><Bone width={180} height={13} /><Bone width={150} height={13} /></div>
     <SkeletonMetrics />
     <div className="report-grid"><SkeletonChart /><SkeletonChart /></div>
-    <SkeletonTable rows={3} columns={6} />
+    <SkeletonTable rows={4} columns={4} />
   </SkeletonPage>;
 }
