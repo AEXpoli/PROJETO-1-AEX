@@ -5,12 +5,23 @@ import { Badge, Button, Card, Header, ProgressBar, Screen, uiStyles } from '../.
 import { useProgress } from '../../progression/ProgressProvider';
 import { LocalProgressNote } from '../../components/LearningRewards';
 import { colors, textStyles } from '../../theme';
+import { useTrainingResource } from '../../progression/useTrainingResource';
+import { ResourceStatus } from '../../components/TrainingStatus';
+import type { ApiTrainingService } from '../../services/apiTrainingService';
+
+async function loadModule(service: ApiTrainingService, id: string) {
+  const [module, exercises] = await Promise.all([service.getModule(id), service.getModuleExercises(id)]);
+  return { module, exercises };
+}
 
 export default function ActivityScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { modules, isCompleted, exercises } = useProgress();
-  const module = modules.find((item) => item.id === id);
-  const availableExercises = exercises.filter((exercise) => exercise.moduleId === id);
+  const { modules, isCompleted } = useProgress();
+  const resource = useTrainingResource(id, loadModule);
+  const availableExercises = resource.data?.exercises ?? [];
+  const progress = modules.find(item => item.id === id);
+  const module = resource.data ? { ...resource.data.module, minutes: 5, topics: availableExercises.map(exercise => exercise.title),
+    lessons: availableExercises.length, completed: progress?.completed ?? 0, status: progress?.status ?? 'current' } : null;
   const goBack = () => {
     if (router.canGoBack()) router.back();
     else router.replace('/atividades');
@@ -22,15 +33,17 @@ export default function ActivityScreen() {
         <Button label="Voltar" icon="back" secondary onPress={goBack} />
         {!module ? (
           <>
-            <Header eyebrow="ATIVIDADES" title="Tema não encontrado" description="Volte à lista para escolher um dos temas disponíveis." />
+            <Header eyebrow="ATIVIDADES" title="Conheça o tema" />
+            <ResourceStatus error={resource.error} retry={resource.retry} />
             <Button label="Ver atividades" onPress={() => router.replace('/atividades')} />
           </>
-        ) : module.status === 'locked' ? (
+        ) : availableExercises.length === 0 ? (
           <>
             <Header eyebrow="PRÓXIMOS PASSOS" title={module.title} />
             <Card>
               <Badge label="Em breve" icon="book" />
-              <Text style={textStyles.body}>As atividades deste tema ainda estão em preparação. Explore o módulo disponível na jornada.</Text>
+              <Text style={textStyles.body}>Ainda não há exercícios disponíveis neste tema. Volte mais tarde ou explore sua jornada.</Text>
+              <Button label="Atualizar tema" secondary onPress={resource.retry} />
               <Button label="Ver minha jornada" icon="journey" onPress={() => router.replace('/jornada')} />
             </Card>
           </>
@@ -63,8 +76,7 @@ export default function ActivityScreen() {
               </View>
             ) : <Card tone="gold">
               <Text accessibilityRole="header" style={textStyles.heading}>Os exercícios estão chegando</Text>
-              <Text style={textStyles.body}>Esta é uma apresentação do tema. As atividades interativas estarão disponíveis em uma próxima etapa.</Text>
-              <Text style={textStyles.detail}>Por enquanto, explore a jornada. Seu progresso de demonstração permanece igual.</Text>
+              <Text style={textStyles.body}>Ainda não há exercícios disponíveis neste tema. Volte mais tarde.</Text>
             </Card>}
             <Button label="Ver minha jornada" icon="journey" onPress={() => router.replace('/jornada')} />
             <LocalProgressNote />
