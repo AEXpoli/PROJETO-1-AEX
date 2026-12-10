@@ -9,8 +9,13 @@ import { colors, radius, textStyles } from '../theme';
 import { useAuth } from './AuthProvider';
 import { createSingleFlight, validateForm } from './core';
 import { AccessRequestPanel } from './AccessRequestPanel';
+import { authHistory } from './platform';
 
 type Mode = 'welcome' | 'login' | 'signup' | 'confirm' | 'forgot' | 'resetSent' | 'password';
+/** Telas que ganham um passo no histórico do navegador (o "voltar" do celular anda entre elas). */
+const historySteps: Partial<Record<Mode, string>> = { welcome: '', login: 'entrar', signup: 'criar-conta', forgot: 'esqueci-a-senha' };
+const modeFromHistory = (step: string): Mode | null =>
+  (Object.keys(historySteps) as Mode[]).find(key => historySteps[key] === step) ?? null;
 
 function Field({ label, password = false, ...props }: TextInputProps & { label: string; password?: boolean }) {
   const [visible, setVisible] = useState(false);
@@ -30,7 +35,7 @@ function Field({ label, password = false, ...props }: TextInputProps & { label: 
 
 export function AuthScreen() {
   const auth = useAuth();
-  const [mode, setMode] = useState<Mode>(auth.state.status === 'signedOut' && auth.state.message ? 'login' : 'welcome');
+  const [mode, setMode] = useState<Mode>(() => auth.state.status === 'signedOut' && auth.state.message ? 'login' : modeFromHistory(authHistory.current()) ?? 'welcome');
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -50,9 +55,16 @@ export function AuthScreen() {
     const timer = setTimeout(() => setCooldown(value => Math.max(0, value - 1)), 1000);
     return () => clearTimeout(timer);
   }, [cooldown]);
-  function go(next: Mode) {
+  function show(next: Mode) {
     setPassword(''); setConfirmation(''); setCode(''); setMessage(''); setMode(next);
   }
+  function go(next: Mode) {
+    show(next);
+    const step = historySteps[next];
+    if (step !== undefined) authHistory.push(step);
+  }
+  // "Voltar" do celular/navegador: mostra a tela de entrada anterior, sem sair do app.
+  useEffect(() => authHistory.subscribe(step => show(modeFromHistory(step) ?? 'welcome')), []);
   async function run(action: () => Promise<void>) {
     await singleFlight(async () => {
       setBusy(true); setMessage('');

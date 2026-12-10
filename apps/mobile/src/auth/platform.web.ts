@@ -26,3 +26,25 @@ export const authCallbackUrl = () => `${origin()}${basePath}/auth/callback`;
 
 /** Na web a API pode ser um caminho do mesmo site (ex.: /api), sem precisar de CORS. */
 export const resolveApiUrl = (value: string | undefined) => value?.startsWith('/') ? `${origin()}${value}` : value;
+
+type BrowserHistory = { state: unknown; pushState(state: unknown, unused: string, url: string): void };
+type BrowserWindow = { addEventListener(type: 'popstate', listener: () => void): void; removeEventListener(type: 'popstate', listener: () => void): void };
+const page = globalThis as unknown as { history?: BrowserHistory; location?: { hash: string; pathname: string; search: string } } & Partial<BrowserWindow>;
+
+/**
+ * Cada tela de entrada vira um passo no histórico (#entrar, #criar-conta...), com o mesmo endereço do app.
+ * Assim o "voltar" do celular/navegador anda entre essas telas em vez de sair do /app.
+ */
+export const authHistory = {
+  current: () => decodeURIComponent(page.location?.hash.slice(1) ?? ''),
+  push(screen: string) {
+    if (!page.history || !page.location || authHistory.current() === screen) return;
+    // Mantém o estado do roteador (expo-router) no novo passo; só o trecho depois do # muda.
+    page.history.pushState(page.history.state, '', `${page.location.pathname}${page.location.search}${screen ? `#${screen}` : ''}`);
+  },
+  subscribe(listener: (screen: string) => void) {
+    const onPop = () => listener(authHistory.current());
+    page.addEventListener?.('popstate', onPop);
+    return () => page.removeEventListener?.('popstate', onPop);
+  },
+};

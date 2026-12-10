@@ -12,3 +12,10 @@ export const authCallbackUrl = () => Linking.createURL('auth/callback');
 
 /** No celular o endereço da API é sempre absoluto. */
 export const resolveApiUrl = (value: string | undefined) => value;
+
+/** Telas de entrada (boas-vindas, entrar, criar conta) no histórico: no celular não há o que fazer. */
+export const authHistory = {
+  current: (): string => '',
+  push: (_screen: string) => undefined,
+  subscribe: (_listener: (screen: string) => void) => () => undefined,
+};

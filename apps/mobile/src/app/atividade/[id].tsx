@@ -1,5 +1,5 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Text, View } from 'react-native';
+import { Platform, Text, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Badge, Button, Card, Header, ProgressBar, Screen, uiStyles } from '../../components/ui';
 import { useProgress } from '../../progression/ProgressProvider';
@@ -23,7 +23,8 @@ export default function ActivityScreen() {
   const module = resource.data ? { ...resource.data.module, minutes: 5, topics: availableExercises.map(exercise => exercise.title),
     lessons: availableExercises.length, completed: progress?.completed ?? 0, status: progress?.status ?? 'current' } : null;
   const goBack = () => {
-    if (router.canGoBack()) router.back();
+    // Na web, o "voltar" do histórico pode sair do app (ex.: para o admin): usa sempre um destino do app.
+    if (Platform.OS !== 'web' && router.canGoBack()) router.back();
     else router.replace('/atividades');
   };
 
