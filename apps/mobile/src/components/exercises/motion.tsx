@@ -1,5 +1,6 @@
 import { useEffect, useState, type PropsWithChildren } from 'react';
-import { AccessibilityInfo, Animated, Easing, StyleSheet, useAnimatedValue } from 'react-native';
+import { AccessibilityInfo, Animated, Easing, StyleSheet } from 'react-native';
+import { useAnimatedValue } from './useAnimatedValue';
 import { colors, spacing } from '../../theme';
 import { Icon, type IconName } from '../Icon';
 

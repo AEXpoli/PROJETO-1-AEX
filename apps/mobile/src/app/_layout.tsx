@@ -1,8 +1,10 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { Platform, StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ProgressProvider } from '../progression/ProgressProvider';
 import { AuthProvider, useAuth } from '../auth/AuthProvider';
+import { colors } from '../theme';
 
 function SessionRoutes() {
   const { state } = useAuth();
@@ -20,14 +22,25 @@ function SessionRoutes() {
     : stack;
 }
 
+/** No navegador do computador, o app fica com largura de celular, centralizado. */
+function WebFrame({ children }: { children: React.ReactNode }) {
+  if (Platform.OS !== 'web') return children;
+  return <View style={styles.page}><View style={styles.phone}>{children}</View></View>;
+}
+
 export default function RootLayout() {
   return (
     <SafeAreaProvider>
       <AuthProvider>
       <StatusBar style="dark" />
       {/* Transições estáticas também respeitam a preferência de redução de movimento. */}
-      <SessionRoutes />
+      <WebFrame><SessionRoutes /></WebFrame>
       </AuthProvider>
     </SafeAreaProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  page: { flex: 1, backgroundColor: colors.track },
+  phone: { flex: 1, width: '100%', maxWidth: 480, alignSelf: 'center', backgroundColor: colors.background, overflow: 'hidden' },
+});

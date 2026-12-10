@@ -28,7 +28,8 @@ export function Icon({ name, color = colors.primary, size = 26 }: {
 }) {
   return (
     <SymbolView
-      name={symbols[name]}
+      // Na web, o Expo usa os mesmos símbolos do Android.
+      name={{ ...symbols[name], web: symbols[name].android }}
       tintColor={color}
       size={size}
       style={{ width: size, height: size }}
