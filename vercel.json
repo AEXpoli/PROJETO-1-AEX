@@ -11,11 +11,24 @@
           "format": "url",
           "env": "API_INTERNAL_URL"
         }
-      ]
+      ],
+      "buildCommand": "cd ../.. && npm run build:packages && npm run build --workspace=@aex/admin"
     },
     "api": {
       "root": "apps/api",
-      "framework": "nestjs"
+      "framework": "nestjs",
+      "buildCommand": "cd ../.. && npm run build:packages && npm run build --workspace=@aex/api"
+    },
+    "mobile": {
+      "root": "apps/mobile",
+      "buildCommand": "cd ../.. && npm run build:packages && npm run build:web --workspace=@aex/mobile",
+      "outputDirectory": "dist/web",
+      "rewrites": [
+        {
+          "source": "/app/(.*)",
+          "destination": "/app/index.html"
+        }
+      ]
     }
   },
   "rewrites": [
@@ -23,6 +36,18 @@
       "source": "/api/(.*)",
       "destination": {
         "service": "api"
+      }
+    },
+    {
+      "source": "/app",
+      "destination": {
+        "service": "mobile"
+      }
+    },
+    {
+      "source": "/app/(.*)",
+      "destination": {
+        "service": "mobile"
       }
     },
     {

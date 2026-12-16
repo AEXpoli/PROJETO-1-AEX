@@ -2,12 +2,14 @@ import { router } from 'expo-router';
 import { StyleSheet, Text, View } from 'react-native';
 import { Icon } from '../../components/Icon';
 import { Badge, Button, Card, Header, ProgressBar, Screen, uiStyles } from '../../components/ui';
-import { learner } from '../../data/learning';
+import { useAuth } from '../../auth/AuthProvider';
+import { TrainingStatus } from '../../components/TrainingStatus';
 import { useProgress } from '../../progression/ProgressProvider';
 import { Achievements, LocalProgressNote } from '../../components/LearningRewards';
 import { colors, textStyles } from '../../theme';
 
 export default function HomeScreen() {
+  const { state } = useAuth();
   const { summary: progress, recommendedModule } = useProgress();
   return (
     <Screen>
@@ -15,7 +17,7 @@ export default function HomeScreen() {
         <View style={styles.brand}><Icon name="shield" size={30} /><Text style={styles.wordmark}>AEX</Text></View>
         <Badge label={`${progress.points} pontos de aprendizagem`} icon="star" />
       </View>
-      <Header eyebrow="CADA PASSO CONTA" title={`Olá, ${learner.name}!`}
+      <Header eyebrow="CADA PASSO CONTA" title={`Olá, ${state.status === 'ready' ? state.me.profile.display_name : 'participante'}!`}
         description="Que bom ter você aqui. Vamos aprender um pouco, no seu ritmo?" />
       {recommendedModule ? <Card tone="green">
         <View style={uiStyles.row}><Icon name="book" size={36} /><Text style={textStyles.label}>SEU PRÓXIMO PASSO</Text></View>
@@ -35,6 +37,7 @@ export default function HomeScreen() {
         </Card>
       </View>
       <Achievements />
+      <TrainingStatus />
       <LocalProgressNote />
     </Screen>
   );

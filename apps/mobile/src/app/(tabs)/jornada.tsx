@@ -5,6 +5,7 @@ import { Card, Header, ProgressBar, Screen } from '../../components/ui';
 import { useProgress } from '../../progression/ProgressProvider';
 import { LocalProgressNote } from '../../components/LearningRewards';
 import { colors, textStyles } from '../../theme';
+import { TrainingStatus } from '../../components/TrainingStatus';
 
 export default function JourneyScreen() {
   const { modules, summary: progress } = useProgress();
@@ -25,6 +26,7 @@ export default function JourneyScreen() {
         ))}
       </View>
       <LocalProgressNote />
+      <TrainingStatus />
     </Screen>
   );
 }

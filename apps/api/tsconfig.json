@@ -1,10 +1,15 @@
 {
   "extends": "@aex/config/typescript/node.json",
   "compilerOptions": {
+    "lib": ["ES2022", "DOM"],
+    "skipLibCheck": true,
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
     "isolatedModules": true,
-    "types": ["node", "jest"]
+    "types": ["node", "jest"],
+    // O build da Vercel compila src/main.ts com opções próprias (moduleResolution node10),
+    // que o TypeScript 6 trata como erro e por isso não gera o arquivo ("Emit skipped").
+    "ignoreDeprecations": "6.0"
   },
   "include": ["src/**/*.ts", "test/**/*.ts"]
 }

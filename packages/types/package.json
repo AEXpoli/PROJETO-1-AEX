@@ -6,6 +6,12 @@
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
+    "./access": {
+      "types": "./src/access.ts"
+    },
+    "./admin": {
+      "types": "./src/admin.ts"
+    },
     "./training": {
       "types": "./src/training.ts"
     },
@@ -16,7 +22,9 @@
   },
   "files": [
     "dist",
-    "src/training.ts"
+    "src/training.ts",
+    "src/admin.ts",
+    "src/access.ts"
   ],
   "scripts": {
     "build": "tsc -p tsconfig.build.json",

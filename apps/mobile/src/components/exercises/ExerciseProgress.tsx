@@ -1,5 +1,6 @@
 import { useEffect } from 'react';
-import { Animated, Easing, StyleSheet, Text, View, useAnimatedValue } from 'react-native';
+import { Animated, Easing, StyleSheet, Text, View } from 'react-native';
+import { useAnimatedValue } from './useAnimatedValue';
 import type { ExerciseState } from '../../exercises/evaluation';
 import { colors, radius, textStyles } from '../../theme';
 

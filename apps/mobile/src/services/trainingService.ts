@@ -1,11 +1,9 @@
-import type { TrainingService } from '@aex/types/training';
-import { exercises } from '../data/exercises';
-import { evaluateAnswer } from '../exercises/evaluation';
-import { getAchievements, getSummary } from '../progression/progression';
-import { createMockTrainingService } from './mockTrainingService';
-import { progressStorage } from './progressStorage';
+import { randomUUID } from 'expo-crypto';
+import { createApiTrainingService } from './apiTrainingService';
+import { authConfig } from '../auth/client';
+import { deviceStorage } from '../auth/platform';
 
-// Único ponto de composição: substituir por um adaptador REST quando a API existir.
-export const trainingService: TrainingService = createMockTrainingService(progressStorage, {
-  exercises, evaluateAnswer, getAchievements, getSummary,
-});
+export function createTrainingService(userId: string, getToken: () => Promise<string | null>, onDenied: (status: 401 | 403) => void) {
+  if (!authConfig) throw new Error('Configuração da API indisponível.');
+  return createApiTrainingService({ api: authConfig.api, userId, getToken, onDenied, uuid: randomUUID, storage: deviceStorage });
+}

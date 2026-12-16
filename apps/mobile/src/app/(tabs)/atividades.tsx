@@ -4,6 +4,7 @@ import { Badge, Button, Card, Header, Screen, uiStyles } from '../../components/
 import { useProgress } from '../../progression/ProgressProvider';
 import { LocalProgressNote } from '../../components/LearningRewards';
 import { textStyles } from '../../theme';
+import { TrainingStatus } from '../../components/TrainingStatus';
 
 export default function ActivitiesScreen() {
   const { modules, recommendedModule, isCompleted, exercises } = useProgress();
@@ -11,6 +12,7 @@ export default function ActivitiesScreen() {
     <Screen>
       <Header eyebrow="ATIVIDADES" title="Um pouco a cada dia"
         description="Veja seu próximo tema ou relembre um módulo concluído." />
+      <TrainingStatus />
       {recommendedModule ? <Card tone="green">
         <Badge label="Recomendado para você" icon="book" />
         <Text accessibilityRole="header" style={textStyles.heading}>{recommendedModule.title}</Text>

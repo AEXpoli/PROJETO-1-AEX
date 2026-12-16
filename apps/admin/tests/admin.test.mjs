@@ -6,7 +6,8 @@ import { buildReport, createMockAdminService, filterParticipants, resultMetrics 
 test('indicadores gerais refletem as fixtures e incluem repetições', async () => {
   const report = await createMockAdminService(adminFixtures).getReport();
   assert.equal(report.source, 'demonstrative');
-  assert.deepEqual(report.metrics, { participants: 6, active: 5, completed: 1, simulations: 3, responses: 12, correct: 7, incorrect: 5, accuracy: 58.3 });
+  assert.deepEqual(report.metrics, { participants: 6, active: 5, completed: 1, simulations: 3, responses: 12, correct: 7, incorrect: 5, accuracy: 58.3,
+    completedActivities: report.participants.reduce((sum, person) => sum + person.summary.completed, 0) });
 });
 
 test('resultados por exercício reconciliam com o total', () => {
